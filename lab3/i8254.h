@@ -1,0 +1,17 @@
+#ifndef _LCOM_I8254_H_
+#define _LCOM_I8254_H_
+
+#include <lcom/lcf.h>
+
+#define KBC_STATUS_REG 0X64
+#define KBC_OUT_BUF 0x60
+
+#define KBC_STATUS_OUT_BUF BIT(0)
+#define KBC_STATUS_RECEIVE_TIMEOUT BIT(6)
+#define KBC_STATUS_PARITY BIT(7)
+
+#define TWO_BYTE_CODE 0xE0
+
+#define ESC_BREAK 0x81
+
+#endif
