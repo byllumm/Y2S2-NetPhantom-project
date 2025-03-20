@@ -62,3 +62,83 @@ int (kbd_unsubscribe_int)(){
   }
   return 0;
 }
+
+
+
+
+
+int (kbd_read_status)(uint8_t* status) {
+
+  if(util_sys_inb(KBC_STATUS_REG, status) != 0){
+    return 1;
+  }
+
+  return 0;
+}
+
+int (kbd_read_output_buffer)(uint8_t* data){
+
+  uint8_t status;
+
+  if(kbd_read_status(&status) != 0){
+    return 1;
+  }
+
+  if(status & (KBC_STATUS_PARITY | KBC_STATUS_RECEIVE_TIMEOUT)){
+    return 1;
+  }
+
+  if(util_sys_inb(KBC_OUT_BUF, data) != 0){
+    return 1;
+  }
+
+  return 0;
+}
+
+int (kbd_write_command)(uint8_t port, uint8_t command){
+  uint8_t status;
+
+  for(int i = 0; i < 5; i++){
+
+    if(kbd_read_status(&status) != 0){
+      return 1;
+    }
+
+    if((status & KBC_STATUS_IN_BUF) == 0){
+      break;
+    }
+
+    tickdelay(micros_to_ticks(DELAY_US));
+
+  }
+
+  if(sys_outb(port, command) != OK){
+    return 1;
+  }
+
+  return 0;
+}
+
+int (kbd_read_cmd_byte)(uint8_t* cmd_byte){
+  if(kbd_write_command(KBC_STATUS_REG, READ_KBC_CMD_BYTE) != 0){
+    return 1;
+  }
+
+  if(kbd_read_output_buffer(cmd_byte) != 0){
+    return 1;
+  }
+
+  return 0;
+}
+
+int (kbd_write_cmd_byte)(uint8_t cmd_byte){
+  if(kbd_write_command(KBC_CMD_REG, WRITE_KBC_CMD_BYTE) != 0){
+    return 1;
+  }
+
+  if(kbd_write_command(KBC_CMD_ARG, cmd_byte) != 0){
+    return 1;
+  }
+
+  return 0;
+}

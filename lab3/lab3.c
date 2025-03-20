@@ -75,15 +75,135 @@ int(kbd_test_scan)() {
 }
 
 int(kbd_test_poll)() {
-  /* To be completed by the students */
-  printf("%s is not yet implemented!\n", __func__);
+  uint8_t scancode = 0;
+  uint8_t cmd_byte;
+  uint8_t new_cmd_byte;
+  static uint8_t bytes[2];
+  static uint8_t size = 1;
+  static bool two_byte = false;
 
-  return 1;
+  if(kbd_read_cmd_byte(&cmd_byte) != 0){
+    return 1;
+  }
+
+  while(scancode != ESC_BREAK) {
+    uint8_t status;
+
+    if(kbd_read_status(&status) != 0){
+      return 1;
+    }
+
+    if(status & KBC_STATUS_AUX){
+      continue;
+    }
+
+    if(!(status & KBC_STATUS_OUT_BUF)){
+      printf("Data not available\n");
+      continue;           // Seems to have a problem receiving data from the test
+    }
+
+    if(kbd_read_output_buffer(&scancode) != 0){
+      continue;
+    }
+
+    if(scancode == TWO_BYTE_CODE){
+      two_byte = true;
+      bytes[0] = scancode;
+      size = 2;
+      continue;
+    }
+    
+    if(two_byte){
+      bytes[1] = scancode;
+      two_byte = false;
+    }
+      
+    else {
+      bytes[0] = scancode;
+      size = 1;
+    }
+    
+    
+    bool make = !(bytes[size - 1] & 0x80);
+    kbd_print_scancode(make, size, bytes);
+
+    tickdelay(micros_to_ticks(DELAY_US));
+  }
+
+  kbd_print_no_sysinb(sys_inb_count);
+
+  new_cmd_byte = cmd_byte | BIT(0);
+
+  if(kbd_write_cmd_byte(new_cmd_byte) != 0){
+    return 1;
+  }
+
+  return 0;
 }
 
 int(kbd_test_timed_scan)(uint8_t n) {
-  /* To be completed by the students */
-  printf("%s is not yet implemented!\n", __func__);
+  int ipc_status, r;
+  message msg;
+  uint8_t keyboard_irq, timer_irq;
+  uint32_t elapsed_time = 0;
 
-  return 1;
+  if(kbd_subscribe_int(&keyboard_irq) != 0){
+    return 1;
+  }
+
+  if(timer_subscribe_int(&timer_irq) != 0){
+    kbd_unsubscribe_int();
+    return 1;
+  }
+
+  int irq_keyboard_set = BIT(keyboard_irq);
+  int irq_timer_set = BIT(timer_irq);
+
+  bool exitloop = false;
+
+  while(!exitloop){
+    
+    if((r = driver_receive(ANY, &msg, &ipc_status)) != 0){
+      printf("driver_receive failed with: %d", r);
+      continue;
+    }
+
+    if(is_ipc_notify(ipc_status)){
+      switch (_ENDPOINT_P(msg.m_source)){
+        case HARDWARE:
+
+          if(msg.m_notify.interrupts & irq_keyboard_set){
+            kbc_ih();
+
+            if(scancode == ESC_BREAK){
+              exitloop = true;
+            }
+
+            elapsed_time = 0;
+          }
+
+          if(msg.m_notify.interrupts & irq_timer_set){
+            elapsed_time++;
+
+            if(elapsed_time >= n * 60){
+              exitloop = true;
+            }
+          }
+          break;
+        
+        default:
+          break;
+      }
+    }
+  }
+
+  if(kbd_unsubscribe_int() != 0){
+    return 1;
+  }
+
+  if(timer_unsubscribe_int() != 0){
+    return 1;
+  }
+
+  return 0;
 }
