@@ -10,6 +10,7 @@
 
 extern uint8_t scancode;
 extern uint32_t sys_inb_count;
+uint32_t elapsed_time = 0;
 
 int main(int argc, char *argv[]) {
   // sets the language of LCF messages (can be either EN-US or PT-PT)
@@ -75,66 +76,33 @@ int(kbd_test_scan)() {
 }
 
 int(kbd_test_poll)() {
-  uint8_t scancode = 0;
-  uint8_t cmd_byte;
-  uint8_t new_cmd_byte;
-  static uint8_t bytes[2];
-  static uint8_t size = 1;
-  static bool two_byte = false;
+  bool running = true;
 
-  if(kbd_read_cmd_byte(&cmd_byte) != 0){
-    return 1;
-  }
+  while(running){
+    kbc_polling_handler();
 
-  while(scancode != ESC_BREAK) {
-    uint8_t status;
-
-    if(kbd_read_status(&status) != 0){
-      return 1;
+    if(scancode == ESC_BREAK){
+      running = false;
     }
-
-    if(status & KBC_STATUS_AUX){
-      continue;
-    }
-
-    if(!(status & KBC_STATUS_OUT_BUF)){
-      printf("Data not available\n");
-      continue;           // Seems to have a problem receiving data from the test
-    }
-
-    if(kbd_read_output_buffer(&scancode) != 0){
-      continue;
-    }
-
-    if(scancode == TWO_BYTE_CODE){
-      two_byte = true;
-      bytes[0] = scancode;
-      size = 2;
-      continue;
-    }
-    
-    if(two_byte){
-      bytes[1] = scancode;
-      two_byte = false;
-    }
-      
-    else {
-      bytes[0] = scancode;
-      size = 1;
-    }
-    
-    
-    bool make = !(bytes[size - 1] & 0x80);
-    kbd_print_scancode(make, size, bytes);
 
     tickdelay(micros_to_ticks(DELAY_US));
   }
 
   kbd_print_no_sysinb(sys_inb_count);
 
-  new_cmd_byte = cmd_byte | BIT(0);
+  uint8_t cmd_byte;
+  uint8_t new_cmd_byte;
 
-  if(kbd_write_cmd_byte(new_cmd_byte) != 0){
+  if(sys_outb(KBC_STATUS_REG, READ_KBC_CMD_BYTE) != OK || util_sys_inb(KBC_OUT_BUF, &cmd_byte) != OK) {
+    printf("Failed to read command byte!\n");
+    return 1;
+  }
+
+  new_cmd_byte = cmd_byte;
+  new_cmd_byte |= BIT(0);
+
+  if(sys_outb(KBC_STATUS_REG, KBC_OUT_BUF) != OK || sys_outb(KBC_OUT_BUF, new_cmd_byte) != OK){
+    printf("Failed to write command byte!\n");
     return 1;
   }
 
@@ -145,7 +113,6 @@ int(kbd_test_timed_scan)(uint8_t n) {
   int ipc_status, r;
   message msg;
   uint8_t keyboard_irq, timer_irq;
-  uint32_t elapsed_time = 0;
 
   if(kbd_subscribe_int(&keyboard_irq) != 0){
     return 1;
@@ -183,7 +150,7 @@ int(kbd_test_timed_scan)(uint8_t n) {
           }
 
           if(msg.m_notify.interrupts & irq_timer_set){
-            elapsed_time++;
+            timer_int_handler();
 
             if(elapsed_time >= n * 60){
               exitloop = true;

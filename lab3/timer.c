@@ -6,6 +6,7 @@
 #include "i8254.h"
 
 int timer_hook_id = 0;
+extern uint32_t elapsed_time;
 
 int (timer_subscribe_int)(uint8_t* bit_no){
   *bit_no = timer_hook_id;
@@ -24,4 +25,8 @@ int (timer_unsubscribe_int)(){
   }
 
   return 0;
+}
+
+void(timer_int_handler)(){
+  elapsed_time++;
 }
