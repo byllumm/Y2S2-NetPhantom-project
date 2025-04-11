@@ -1,0 +1,32 @@
+#include <lcom/lcf.h>
+#include <lcom/timer.h>
+
+#include <stdint.h>
+
+#include "i8024.h"
+
+int timer_hook_id = 0;
+extern uint32_t elapsed_time;
+
+int (timer_subscribe_int)(uint8_t* bit_no){
+  *bit_no = timer_hook_id;
+
+  if(sys_irqsetpolicy(IRQ0, IRQ_REENABLE, &timer_hook_id) != OK){
+    return 1;
+  }
+
+  return 0;
+}
+
+int (timer_unsubscribe_int)(){
+  
+  if(sys_irqrmpolicy(&timer_hook_id) != OK){
+    return 1;
+  }
+
+  return 0;
+}
+
+void(timer_int_handler)(){
+  elapsed_time++;
+}
