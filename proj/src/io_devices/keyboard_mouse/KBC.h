@@ -1,0 +1,13 @@
+#ifndef _KBC_H_
+#define _KBC_H_
+
+#include <lcom/lcf.h>
+#include "i8042.h"
+
+int (read_KBC_status)(uint8_t *status);
+
+int (read_KBC_output)(uint8_t port, uint8_t *output, uint8_t mouse);
+
+int (write_KBC_command)(uint8_t port, uint8_t command_byte);
+
+#endif
