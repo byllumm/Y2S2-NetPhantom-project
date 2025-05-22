@@ -6,6 +6,7 @@
 #include "sprite.h"
 #include "../game_state/game_state.h"
 #include "../xpm/mouse.xpm"
+#include "colors.h"
 
 extern Sprite *mouse_sprite;
 

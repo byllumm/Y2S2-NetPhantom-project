@@ -56,14 +56,14 @@ void (mouse_sync_info)() {
 
   int16_t delta_x, delta_y;
 
-  if (mouse_bytes[0] & MOUSE_X_SIGNAL) {
+  if (mouse_bytes[0] & MOUSE_X_MSB) {
     delta_x = mouse_info.x + (int16_t)(0xFF00 | mouse_bytes[1]);
   }
   else {
     delta_x = mouse_info.x + mouse_bytes[1];
   }
 
-  if(mouse_bytes[0] & MOUSE_Y_SIGNAL) {
+  if(mouse_bytes[0] & MOUSE_Y_MSB) {
     delta_y = mouse_info.y - (int16_t)(0xFF00 | mouse_bytes[2]);
   }
   else {

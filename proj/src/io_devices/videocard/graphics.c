@@ -73,7 +73,7 @@ int draw_pixel(uint16_t x, uint16_t y, uint32_t color) {
   return 0;
 }
 
-int (draw_line)(uint16_t x, uint16_t y, uint16_t len, uint32_t color) {
+int (draw_hline)(uint16_t x, uint16_t y, uint16_t len, uint32_t color) {
 
   for (unsigned i = 0 ; i < len ; i++) {
 
@@ -86,7 +86,7 @@ int (draw_line)(uint16_t x, uint16_t y, uint16_t len, uint32_t color) {
 
 int (draw_rectangle)(uint16_t x, uint16_t y, uint16_t width, uint16_t height, uint32_t color) {
   for(unsigned i = 0; i < height ; i++) {
-    if (draw_line(x, y+i, width, color) != 0) {
+    if (draw_hline(x, y+i, width, color) != 0) {
       vg_exit();
       return 1;
     }
@@ -98,10 +98,70 @@ int draw_circle(uint16_t cx, uint16_t cy, uint16_t radius, uint32_t color) {
   for(int y = -radius; y <= radius; y++) {
     for(int x = -radius; x <= radius; x++) {
       if(x*x + y*y <= radius*radius) {
-        draw_pixel(cx + x, cy + y, color);
+        if(draw_pixel(cx + x, cy + y, color) != 0){
+          return 1;
+        }
       }
     }
   }
+  return 0;
+}
+
+int draw_circunference(uint16_t cx, uint16_t cy, uint16_t radius, uint32_t color) {
+  int inner_radius = radius - 3;
+  if(inner_radius < 0) inner_radius = 0;
+
+  for(int y = -radius; y <= radius; y++) {
+    for(int x = -radius; x <= radius; x++) {
+      int dist_sq = x*x + y*y;
+
+      if(dist_sq <= radius*radius && dist_sq >= inner_radius * inner_radius) {
+        if(draw_pixel(cx + x, cy + y, color) != 0) {
+          return 1;
+        }
+      }
+    }
+  }
+  return 0;
+}
+
+int draw_thick_pixel(int x, int y, uint32_t color) {
+  for(int dx = -1; dx <= 1; dx++) {
+    for(int dy = -1; dy <= 1; dy++) {
+      if(draw_pixel(x + dx, y + dy, color) != 0){
+        return 1;
+      }
+    }
+  }
+  return 0;
+}
+
+int draw_line(int x0, int y0, int x1, int y1, uint32_t color) {
+  int dx = abs(x1 - x0);
+  int sx = x0 < x1 ? 1 : -1;
+  int dy = abs(y1 - y0);
+  int sy = y0 < y1 ? 1 : -1;
+  int err = dx - dy;
+
+  while(true) {
+    draw_thick_pixel(x0, y0, color);
+
+    if(x0 == x1 && y0 == y1) break;
+
+    int e2 = 2 * err;
+
+    if(e2 >= -dy) {
+      err -= dy;
+      x0 += sx;
+    }
+
+    if(e2 <= dx) {
+      err += dx;
+      y0 += sy;
+    }
+  }
+  
+  return 0;
 }
 
 int (draw_xpm)(xpm_map_t xpm, uint16_t x, uint16_t y) {

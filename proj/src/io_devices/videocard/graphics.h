@@ -22,6 +22,12 @@ int (draw_rectangle)(uint16_t x, uint16_t y, uint16_t width, uint16_t height, ui
 
 int draw_circle(uint16_t cx, uint16_t cy, uint16_t radius, uint32_t color);
 
+int draw_circunference(uint16_t cx, uint16_t cy, uint16_t radius, uint32_t color);
+
+int draw_thick_pixel(int x, int y, uint32_t color);
+
+int draw_line(int x0, int y0, int x1, int y1, uint32_t color);
+
 int (draw_xpm)(xpm_map_t xpm, uint16_t x, uint16_t y);
 
 #endif

@@ -5,6 +5,7 @@
 #include "../io_devices/keyboard_mouse/mouse.h"
 #include "../view/sprite.h"
 #include "../view/view.h"
+#include "../view/colors.h"
 #include "../xpm/title.xpm"
 #include "../xpm/buttons/play_button_normal.xpm"
 #include "../xpm/buttons/play_button_active.xpm"

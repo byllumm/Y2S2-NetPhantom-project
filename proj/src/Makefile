@@ -8,7 +8,7 @@ PROG=proj
 .PATH: ${.CURDIR}/view
 
 # source code files to be compiled
-SRCS = main.c view.c sprite.c timer.c graphics.c mouse.c keyboard.c KBC.c utils.c game_state.c menu.c
+SRCS = main.c view.c sprite.c timer.c graphics.c mouse.c keyboard.c KBC.c utils.c game_state.c menu.c game.c
 
 # Flags de compilação
 CFLAGS += -pedantic -D_LCOM_OPTIMIZED_ -O2

@@ -20,13 +20,11 @@ int (main)(int argc, char *argv[]) {
 int setup(IrqSet *irqs) {
   uint8_t bit;
 
-  // if(timer_set_frequency(0, 60) != 0) return 1;
-
   if(set_frame_buffer(0x115) != 0) return 1;
   if(set_graphics_mode(0x115) != 0) return 1;
 
-  // if(timer_subscribe_int(&bit) != 0) return 1;
-  // irqs->timer = BIT(bit);
+  if(timer_subscribe_int(&bit) != 0) return 1;
+  irqs->timer = BIT(bit);
 
   // if(keyboard_subscribe_int(&bit) != 0) return 1;
   // irqs->keyboard = BIT(bit);
@@ -43,7 +41,7 @@ int setup(IrqSet *irqs) {
 int tearDown() {
   if (vg_exit() != 0) return 1;
 
-  // if (timer_unsubscribe_int() != 0) return 1;
+  if (timer_unsubscribe_int() != 0) return 1;
   // if (keyboard_unsubscribe_int() != 0) return 1;
   if (mouse_unsubscribe_int() != 0) return 1;
 
@@ -77,33 +75,22 @@ int (proj_main_loop)(int argc, char *argv[]) {
     if (is_ipc_notify(ipc_status)) {
       switch(_ENDPOINT_P(msg.m_source)) {
         case HARDWARE: 
+
+          if(msg.m_notify.interrupts & irqs.timer) {
+            update_game_state();
+
+            if(current_state == STATE_MENU) {
+              draw_menu();
+            }
+          }
           
           if (msg.m_notify.interrupts & irqs.mouse) {
             process_mouse();
+            draw_mouse();
+            draw_frame();
 
-            if(byte_index == 0) {
-              update_game_state();
-
-              switch(current_state) {
-                case STATE_MENU:
-                  draw_menu();
-                  draw_mouse();
-                  draw_frame();
-                  break;
-
-                case STATE_GAME:
-                  // handle game drawing here
-                  break;
-
-                case STATE_EXIT:
-                  // handle later
-                  break;
-              }
-            }
           }
         }
-
-
     }
   }
 

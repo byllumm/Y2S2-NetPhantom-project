@@ -11,8 +11,6 @@ void process_mouse() {
 }
 
 void update_game_state() {
-  process_mouse();
-
   switch(current_state) {
     case STATE_MENU:
       update_menu_state();

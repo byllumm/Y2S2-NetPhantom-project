@@ -40,4 +40,3 @@ int draw_sprite(Sprite* sprite, int x, int y) {
 void draw_frame() {
   memcpy(frame_buffer, back_buffer, vram_size);
 }
-
