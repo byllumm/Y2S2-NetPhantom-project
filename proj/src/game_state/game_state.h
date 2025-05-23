@@ -4,6 +4,7 @@
 #include "../io_devices/keyboard_mouse/mouse.h"
 #include "../view/view.h"
 #include "menu.h"
+#include "game.h"
 
 typedef struct {
   int timer;
@@ -18,9 +19,10 @@ typedef enum {
 } GameState;
 
 extern GameState current_state;
+extern int remaining_time;
 
 void update_timer();
 void update_keyboard();
-void process_mouse();
+void update_mouse();
 
 #endif

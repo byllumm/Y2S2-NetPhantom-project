@@ -1,6 +1,7 @@
 #include "game_state/game_state.h"
 #include "game_state/menu.h"
 #include "game_state/game.h"
+#include "game_state/game_utils.h"
 #include "view/view.h"
 #include "view/colors.h"
 #include "io_devices/timer/timer.h"
@@ -9,6 +10,7 @@
 #include "io_devices/videocard/graphics.h"
 
 GameState current_state = STATE_MENU;
+int remaining_time = 99;
 
 int (main)(int argc, char *argv[]) {
   lcf_set_language("EN-US");
@@ -63,6 +65,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
 
   setup_view();
   setup_menu();
+  setup_number_sprites();
 
   draw_menu();
 
@@ -81,28 +84,27 @@ int (proj_main_loop)(int argc, char *argv[]) {
         case HARDWARE: 
 
           if(msg.m_notify.interrupts & irqs.timer) {
+            timer_int_handler();
 
-            //do nothing
+            if(timer_counter % 60 == 0) {
+
+              if(current_state == STATE_GAME) {
+                remaining_time--;
+                draw_timer(remaining_time);
+                draw_frame();
+              }
+              
+            }
           }
           
           if (msg.m_notify.interrupts & irqs.mouse) {
-
-            if(current_state == STATE_MENU) {
-              process_mouse();
-              draw_mouse();
-              draw_frame();
-            }
-
-            if(current_state == STATE_GAME) {
-              clear_screen(DARK_GREY);
-              draw_network_map();
-              draw_frame();
-            }
+            update_mouse();
           }
         }
     }
   }
 
+  teardown_number_sprites();
   teardown_menu();
   teardown_view();
 

@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include "i8254.h"
 
-extern int counter;
+extern int timer_counter;
 
 int (timer_subscribe_int)(uint8_t *bit_no);
 

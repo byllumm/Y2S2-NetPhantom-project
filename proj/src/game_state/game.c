@@ -54,6 +54,24 @@ void draw_network_map() {
   }
 }
 
+void draw_timer(int time) {
+  char time_str[3];
+
+  snprintf(time_str, sizeof(time_str), "%02d", time);
+
+  int x = 725;
+  int y = 25;
+  int spacing = 10;
+
+  Sprite *first_digit_sprite = get_number_sprite(time_str[0]);
+  Sprite *second_digit_sprite = get_number_sprite(time_str[1]);
+
+  if(first_digit_sprite == NULL || second_digit_sprite == NULL) return;
+
+  draw_sprite(first_digit_sprite, x, y);
+  draw_sprite(second_digit_sprite, x + first_digit_sprite->width + spacing, y);
+}
+
 bool is_mouse_over_node(Node *node) {
   int dx = mouse_info.x - node->x;
   int dy = mouse_info.y - node->y;

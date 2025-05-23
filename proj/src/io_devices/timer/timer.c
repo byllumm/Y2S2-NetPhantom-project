@@ -1,7 +1,7 @@
 #include "timer.h"
 
 int hook_id_timer = 0;
-int counter = 0;
+int timer_counter = 0;
 
 int (timer_subscribe_int)(uint8_t *bit_no) {
   if(bit_no == NULL) {
@@ -27,7 +27,7 @@ int (timer_unsubscribe_int)() {
 }
 
 void (timer_int_handler)() {
-  counter++;
+  timer_counter++;
 }
 
 int (timer_get_conf)(uint8_t timer, uint8_t *st) {
