@@ -1,6 +1,8 @@
 #include "game.h"
 
-#define NODE_COUNT 7
+#define MAX_SECURITY_LEVEL 10
+#define SECURITY_SQUARES_SIZE 15
+#define SECURITY_SQUARES_SPACING 4
 
 Node network_nodes[NODE_COUNT] = {
   {100, 200, 30, NODE_FIREWALL, NODE_DEFAULT},
@@ -59,8 +61,8 @@ void draw_timer(int time) {
 
   snprintf(time_str, sizeof(time_str), "%02d", time);
 
-  int x = 725;
-  int y = 25;
+  int start_x = 725;
+  int start_y = 25;
   int spacing = 10;
 
   Sprite *first_digit_sprite = get_number_sprite(time_str[0]);
@@ -68,8 +70,47 @@ void draw_timer(int time) {
 
   if(first_digit_sprite == NULL || second_digit_sprite == NULL) return;
 
-  draw_sprite(first_digit_sprite, x, y);
-  draw_sprite(second_digit_sprite, x + first_digit_sprite->width + spacing, y);
+  draw_sprite(first_digit_sprite, start_x, start_y);
+  draw_sprite(second_digit_sprite, start_x + first_digit_sprite->width + spacing, start_y);
+}
+
+void draw_security_label() {
+  const char *label = "SECURITY-TRACE:";
+  int start_x = 25;
+  int start_y = 25;
+
+  for(int i = 0; label[i] != '\0'; i++) {
+    Sprite *letter_sprite = get_uppercase_letter_sprite(label[i]);
+
+    if(letter_sprite != NULL) {
+      draw_sprite(letter_sprite, start_x, start_y);
+      start_x += letter_sprite->width + 1;
+    }
+  }
+}
+
+void draw_security_bar(int level) {
+  draw_security_label();
+
+  if(level < 0) level = 0;
+
+  if(level > MAX_SECURITY_LEVEL) level = MAX_SECURITY_LEVEL;
+
+  int start_x = 300;
+  int start_y = 25;
+
+  int total_width = MAX_SECURITY_LEVEL * SECURITY_SQUARES_SIZE + (MAX_SECURITY_LEVEL - 1) * SECURITY_SQUARES_SPACING;
+  
+  int total_height = SECURITY_SQUARES_SIZE;
+
+  if(draw_rectangle_outline(start_x - 5, start_y - 5, total_width + 10, total_height + 10, WHITE) != 0) return;
+
+  for(int i = 0; i < MAX_SECURITY_LEVEL; i++) {
+    uint32_t color = (i < level) ? WHITE : DARK_GREY;
+
+    if(draw_rectangle(start_x + i * (SECURITY_SQUARES_SIZE + SECURITY_SQUARES_SPACING), start_y, SECURITY_SQUARES_SIZE, SECURITY_SQUARES_SIZE, color) != 0) return;
+  }
+
 }
 
 bool is_mouse_over_node(Node *node) {

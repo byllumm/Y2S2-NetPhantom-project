@@ -16,6 +16,7 @@ void update_mouse() {
       clear_screen(DARK_GREY);
       draw_network_map();
       draw_timer(remaining_time);
+      draw_security_bar(security_level);
     }
 
     draw_mouse();

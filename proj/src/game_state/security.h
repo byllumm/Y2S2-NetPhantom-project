@@ -1,0 +1,8 @@
+#ifndef _SECURITY_H_
+#define _SECURITY_H_
+
+#define MAX_SECURITY_LEVEL       10
+#define SECURITY_SQUARES_SIZE    15
+#define SECURIYT_SQUARES_SPACING 2
+
+#endif

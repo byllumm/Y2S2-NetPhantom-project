@@ -84,6 +84,17 @@ int (draw_hline)(uint16_t x, uint16_t y, uint16_t len, uint32_t color) {
   return 0;
 }
 
+int draw_vline(uint16_t x, uint16_t y, uint16_t len, uint32_t color) {
+
+  for(unsigned i = 0; i < len; i++) {
+    if(draw_pixel(x, y+i, color) != 0) {
+      return 1;
+    }
+  }
+
+  return 0;
+}
+
 int (draw_rectangle)(uint16_t x, uint16_t y, uint16_t width, uint16_t height, uint32_t color) {
   for(unsigned i = 0; i < height ; i++) {
     if (draw_hline(x, y+i, width, color) != 0) {
@@ -91,6 +102,14 @@ int (draw_rectangle)(uint16_t x, uint16_t y, uint16_t width, uint16_t height, ui
       return 1;
     }
   }
+  return 0;
+}
+
+int draw_rectangle_outline(uint16_t x, uint16_t y, uint16_t width, uint16_t height, uint32_t color) {
+  if(draw_hline(x, y, width, color) != 0) return 1;
+  if(draw_hline(x, y + height - 1, width, color) != 0) return 1;
+  if(draw_vline(x, y, height, color) != 0) return 1;
+  if(draw_vline(x + width - 1, y, height, color) != 0) return 1;
   return 0;
 }
 

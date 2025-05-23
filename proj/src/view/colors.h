@@ -8,6 +8,7 @@
 #define GREEN       0x2CFB97
 #define GREY        0xAAAAAA
 #define DARK_GREY   0x222222
+#define WHITE       0xFFFFFF
 #define TRANSPARENT 0x123456
 
 #endif

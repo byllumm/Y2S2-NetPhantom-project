@@ -19,7 +19,8 @@ typedef enum {
 } GameState;
 
 extern GameState current_state;
-extern int remaining_time;
+extern uint16_t remaining_time;
+extern uint16_t security_level;
 
 void update_timer();
 void update_keyboard();

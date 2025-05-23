@@ -10,7 +10,8 @@
 #include "io_devices/videocard/graphics.h"
 
 GameState current_state = STATE_MENU;
-int remaining_time = 99;
+uint16_t remaining_time = 99;
+uint16_t security_level = 0;
 
 int (main)(int argc, char *argv[]) {
   lcf_set_language("EN-US");
@@ -65,7 +66,8 @@ int (proj_main_loop)(int argc, char *argv[]) {
 
   setup_view();
   setup_menu();
-  setup_number_sprites();
+  setup_numbers();
+  setup_uppercase_letters();
 
   draw_menu();
 
@@ -93,7 +95,15 @@ int (proj_main_loop)(int argc, char *argv[]) {
                 draw_timer(remaining_time);
                 draw_frame();
               }
-              
+            }
+
+            if(timer_counter % (60 * 3) == 0) {
+
+              if(current_state == STATE_GAME) {
+                security_level++;
+                draw_security_bar(security_level);
+                draw_frame();
+              }
             }
           }
           
@@ -104,7 +114,8 @@ int (proj_main_loop)(int argc, char *argv[]) {
     }
   }
 
-  teardown_number_sprites();
+  teardown_uppercase_letters();
+  teardown_numbers();
   teardown_menu();
   teardown_view();
 
