@@ -23,7 +23,7 @@ void teardown_menu();
 
 bool is_mouse_over_buttons(int btn_x, int btn_y, Sprite* sprite);
 
-void update_menu_state();
+void update_menu_mouse();
 
 void draw_menu();
 

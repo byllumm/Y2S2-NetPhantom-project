@@ -12,8 +12,6 @@ static int exit_btn_x, exit_btn_y;
 static bool play_hovered = false;
 static bool exit_hovered = false;
 
-static bool prev_left_button_pressed = false;
-
 void setup_menu() {
   title_sprite = create_sprite((xpm_map_t) title_xpm);
   play_button_normal_sprite = create_sprite((xpm_map_t) play_button_normal_xpm);
@@ -41,12 +39,11 @@ bool is_mouse_over_buttons(int btn_x, int btn_y, Sprite *sprite) {
          (mouse_info.y >= btn_y && mouse_info.y < btn_y + sprite->height);
 }
 
-void update_menu_state() {
+void update_menu_mouse() {
   play_hovered = is_mouse_over_buttons(play_btn_x, play_btn_y, play_button_normal_sprite);
   exit_hovered = is_mouse_over_buttons(exit_btn_x, exit_btn_y, exit_button_normal_sprite);
 
-  bool left_pressed = mouse_info.left_button != 0;
-  if(left_pressed && !prev_left_button_pressed) {
+  if(mouse_info.left_button) {
     if(play_hovered) {
       current_state = STATE_GAME;
     }
@@ -55,7 +52,6 @@ void update_menu_state() {
       current_state = STATE_EXIT;
     }
   }
-  prev_left_button_pressed = left_pressed;
 }
 
 void draw_menu() {

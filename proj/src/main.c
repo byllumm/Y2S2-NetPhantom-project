@@ -1,6 +1,8 @@
 #include "game_state/game_state.h"
 #include "game_state/menu.h"
+#include "game_state/game.h"
 #include "view/view.h"
+#include "view/colors.h"
 #include "io_devices/timer/timer.h"
 #include "io_devices/keyboard_mouse/keyboard.h"
 #include "io_devices/keyboard_mouse/mouse.h"
@@ -62,6 +64,8 @@ int (proj_main_loop)(int argc, char *argv[]) {
   setup_view();
   setup_menu();
 
+  draw_menu();
+
   int ipc_status, r;
   message msg;
 
@@ -77,18 +81,23 @@ int (proj_main_loop)(int argc, char *argv[]) {
         case HARDWARE: 
 
           if(msg.m_notify.interrupts & irqs.timer) {
-            update_game_state();
 
-            if(current_state == STATE_MENU) {
-              draw_menu();
-            }
+            //do nothing
           }
           
           if (msg.m_notify.interrupts & irqs.mouse) {
-            process_mouse();
-            draw_mouse();
-            draw_frame();
 
+            if(current_state == STATE_MENU) {
+              process_mouse();
+              draw_mouse();
+              draw_frame();
+            }
+
+            if(current_state == STATE_GAME) {
+              clear_screen(DARK_GREY);
+              draw_network_map();
+              draw_frame();
+            }
           }
         }
     }

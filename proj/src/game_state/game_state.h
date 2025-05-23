@@ -23,6 +23,4 @@ void update_timer();
 void update_keyboard();
 void process_mouse();
 
-void update_game_state();
-
 #endif
