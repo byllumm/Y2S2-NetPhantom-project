@@ -28,8 +28,20 @@ int (keyboard_unsubscribe_int)() {
 }
 
 void (kbc_ih)() {
-  if(read_KBC_output(KBC_OUT_BUF, &scancode, 0) != 0) {
-    printf("Error: Could not read scancode from KBC\n");
+  uint8_t status;
+
+  if(util_sys_inb(KBC_STATUS_REG, &status) != 0){
     return;
-  };
+  }
+
+  if(status & (KBC_PARITY_ERR | KBC_TIMEOUT_ERR)){
+    return;
+  }
+
+  if(status & KBC_FULL_OUT_BUF){
+    if(util_sys_inb(KBC_OUT_BUF, &scancode) != 0){
+      return;
+    }
+
+  }
 }

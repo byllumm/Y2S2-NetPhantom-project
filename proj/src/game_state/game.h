@@ -14,6 +14,8 @@
 
 extern Node *current_node;
 extern Node network_nodes[NODE_COUNT];
+extern char command_buffer[101];
+extern uint16_t command_len;
 
 uint32_t get_node_color(Node *node);
 

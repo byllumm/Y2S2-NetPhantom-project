@@ -31,8 +31,8 @@ int setup(IrqSet *irqs) {
   if(timer_subscribe_int(&bit) != 0) return 1;
   irqs->timer = BIT(bit);
 
-  // if(keyboard_subscribe_int(&bit) != 0) return 1;
-  // irqs->keyboard = BIT(bit);
+  if(keyboard_subscribe_int(&bit) != 0) return 1;
+  irqs->keyboard = BIT(bit);
 
   if(mouse_subscribe_int(&bit) != 0) return 1;
   irqs->mouse = BIT(bit);
@@ -47,7 +47,7 @@ int tearDown() {
   if (vg_exit() != 0) return 1;
 
   if (timer_unsubscribe_int() != 0) return 1;
-  // if (keyboard_unsubscribe_int() != 0) return 1;
+  if (keyboard_unsubscribe_int() != 0) return 1;
   if (mouse_unsubscribe_int() != 0) return 1;
 
   if(mouse_write(DISABLE_DATA_REPORT) != 0) return 1;
@@ -68,6 +68,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
   setup_menu();
   setup_numbers();
   setup_uppercase_letters();
+  setup_letters();
 
   draw_menu();
 
@@ -88,14 +89,34 @@ int (proj_main_loop)(int argc, char *argv[]) {
           if(msg.m_notify.interrupts & irqs.timer) {
             update_timer();
           }
+
           
           if (msg.m_notify.interrupts & irqs.mouse) {
             update_mouse();
+          }
+
+          if(msg.m_notify.interrupts & irqs.keyboard) {
+            kbc_ih();
+
+            if(current_state == STATE_GAME) {
+              if(scancode < 0x80) {
+                char c = scancode_to_char(scancode);
+
+                if(c && command_len < 100) {
+                  command_buffer[command_len++] = c;
+                  command_buffer[command_len] = '\0';
+                }
+
+                draw_terminal();
+                draw_frame();
+              }
+            }
           }
         }
     }
   }
 
+  teardown_letters();
   teardown_uppercase_letters();
   teardown_numbers();
   teardown_menu();

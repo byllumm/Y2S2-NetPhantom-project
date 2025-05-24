@@ -242,16 +242,54 @@ Sprite *get_letter_sprite(char letter) {
 }
 
 char scancode_to_char(uint8_t scancode) {
-  static const char scancode_map[128] = {
-    [0x10] = 'q', [0x11] = 'w', [0x12] = 'e', [0x13] = 'r',
-    [0x14] = 't', [0x15] = 'y', [0x16] = 'u', [0x17] = 'i',
-    [0x18] = 'o', [0x19] = 'p', [0x1E] = 'a', [0x1F] = 's', 
-    [0x20] = 'd', [0x21] = 'f', [0x22] = 'g', [0x23] = 'h',
-    [0x24] = 'j', [0x25] = 'k', [0x26] = 'l', [0x2C] = 'z',
-    [0x2D] = 'x', [0x2E] = 'c', [0x2F] = 'v', [0x30] = 'b',
-    [0x31] = 'n', [0x32] = 'm', [0x39] = ' ',
-  };
+  switch(scancode) {
 
-  if(scancode < 128) return scancode_map[scancode];
-  return 0;
+    case 0x10: return 'q';
+    case 0x11: return 'w';
+    case 0x12: return 'e';
+    case 0x13: return 'r';
+
+    case 0x14: return 't';
+    case 0x15: return 'y';
+    case 0x16: return 'u';
+    case 0x17: return 'i';
+
+    case 0x18: return 'o';
+    case 0x19: return 'p';
+    case 0x1E: return 'a';
+    case 0x1F: return 's';
+
+    case 0x20: return 'd';
+    case 0x21: return 'f';
+    case 0x22: return 'g';
+    case 0x23: return 'h';
+
+    case 0x24: return 'j';
+    case 0x25: return 'k';
+    case 0x26: return 'l';
+    case 0x2C: return 'z';
+
+    case 0x2D: return 'x';
+    case 0x2E: return 'c';
+    case 0x2F: return 'v';
+    case 0x30: return 'b';
+
+    case 0x31: return 'n';
+    case 0x32: return 'm';
+    case 0x39: return ' ';
+    
+    default:  return 0;
+  }
+}
+
+uint32_t get_node_color(Node* node) {
+  if(node->state == NODE_HACKED) return GREEN;
+
+  switch(node->type) {
+    case NODE_FIREWALL: return RED;
+    case NODE_ROUTER:   return CYAN;
+    case NODE_DATABASE: return BLUE;
+    case NODE_SERVER:   return PURPLE;
+    default:            return GREY;
+  }
 }

@@ -3,6 +3,8 @@
 
 #include <lcom/lcf.h>
 #include "../view/sprite.h"
+#include "../view/colors.h"
+#include "node.h"
 #include "../xpm/numbers/zero.xpm"
 #include "../xpm/numbers/one.xpm"
 #include "../xpm/numbers/two.xpm"
@@ -116,5 +118,7 @@ void teardown_letters();
 Sprite *get_letter_sprite(char letter);
 
 char scancode_to_char(uint8_t scancode);
+
+uint32_t get_node_color(Node *node);
 
 #endif

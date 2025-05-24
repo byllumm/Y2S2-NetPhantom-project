@@ -9,6 +9,7 @@
   "files.associations": {
     "*.xpm": "c",
     "sprite.h": "c",
-    "mouse.h": "c"
+    "mouse.h": "c",
+    "stdint.h": "c"
   },
 }

@@ -1,6 +1,8 @@
 #include "game.h"
 
 Node *current_node = NULL;
+char command_buffer[101];
+uint16_t command_len = 0;
 
 Node network_nodes[NODE_COUNT] = {
   {100, 200, 30, NODE_FIREWALL, NODE_DEFAULT},
@@ -11,18 +13,6 @@ Node network_nodes[NODE_COUNT] = {
   {400, 300, 30, NODE_DATABASE, NODE_DEFAULT},
   {600, 175, 30, NODE_SERVER, NODE_DEFAULT}
 };
-
-uint32_t get_node_color(Node* node) {
-  if(node->state == NODE_HACKED) return GREEN;
-
-  switch(node->type) {
-    case NODE_FIREWALL: return RED;
-    case NODE_ROUTER:   return CYAN;
-    case NODE_DATABASE: return BLUE;
-    case NODE_SERVER:   return PURPLE;
-    default:            return GREY;
-  }
-}
 
 void draw_node(Node *node) {
   uint32_t color = get_node_color(node);
@@ -115,6 +105,21 @@ void draw_terminal() {
   draw_rectangle(25, 390, 750, 35, GREY);
   draw_rectangle(25, 425, 750, 150, BLACK);
   draw_rectangle_outline(25, 390, 750, 185, GREY);
+
+  int text_x = 35;
+  int text_y = 435;
+
+  for(int i = 0; i < command_len; i++) {
+    Sprite *letter_sprite = get_letter_sprite(command_buffer[i]);
+    if(letter_sprite) {
+      draw_sprite(letter_sprite, text_x, text_y);
+      text_x += letter_sprite->width;
+    }
+    else {
+      continue;
+    }
+  }
+
 }
 
 bool is_mouse_over_node(Node *node) {
@@ -147,7 +152,7 @@ void handle_node_click(Node* nodes, int num_nodes) {
 void handle_command(Node *node, const char *command) {
 
   if(strcmp(command, "reroute traffic") == 0) {
-    // reduce_trace_bar();
+    security_level--;
     return;
   }
 
