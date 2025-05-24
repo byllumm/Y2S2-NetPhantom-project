@@ -1,8 +1,6 @@
 #include "game.h"
 
-#define MAX_SECURITY_LEVEL 10
-#define SECURITY_SQUARES_SIZE 15
-#define SECURITY_SQUARES_SPACING 4
+Node *current_node = NULL;
 
 Node network_nodes[NODE_COUNT] = {
   {100, 200, 30, NODE_FIREWALL, NODE_DEFAULT},
@@ -113,6 +111,12 @@ void draw_security_bar(int level) {
 
 }
 
+void draw_terminal() {
+  draw_rectangle(25, 390, 750, 35, GREY);
+  draw_rectangle(25, 425, 750, 150, BLACK);
+  draw_rectangle_outline(25, 390, 750, 185, GREY);
+}
+
 bool is_mouse_over_node(Node *node) {
   int dx = mouse_info.x - node->x;
   int dy = mouse_info.y - node->y;
@@ -120,12 +124,22 @@ bool is_mouse_over_node(Node *node) {
 }
 
 void handle_node_click(Node* nodes, int num_nodes) {
-  for(int i = 0; i < num_nodes; i++) {
-    if(is_mouse_over_node(&nodes[i])) {
-      nodes[i].state = NODE_SELECTED;
-    }
-    else {
-      nodes[i].state = NODE_DEFAULT;
+  if (!mouse_info.left_button) return;
+
+  for (int i = 0; i < num_nodes; i++) {
+    if (is_mouse_over_node(&nodes[i])) {
+
+      if (current_node != &nodes[i]) {
+
+        if (current_node != NULL) {
+          current_node->state = NODE_DEFAULT;
+        }
+
+        current_node = &nodes[i];
+        current_node->state = NODE_SELECTED;
+      }
+
+      return;
     }
   }
 }

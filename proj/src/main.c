@@ -86,25 +86,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
         case HARDWARE: 
 
           if(msg.m_notify.interrupts & irqs.timer) {
-            timer_int_handler();
-
-            if(timer_counter % 60 == 0) {
-
-              if(current_state == STATE_GAME) {
-                remaining_time--;
-                draw_timer(remaining_time);
-                draw_frame();
-              }
-            }
-
-            if(timer_counter % (60 * 3) == 0) {
-
-              if(current_state == STATE_GAME) {
-                security_level++;
-                draw_security_bar(security_level);
-                draw_frame();
-              }
-            }
+            update_timer();
           }
           
           if (msg.m_notify.interrupts & irqs.mouse) {

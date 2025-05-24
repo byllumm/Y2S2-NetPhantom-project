@@ -2,7 +2,9 @@
 #define _GAME_STATE_H_
 
 #include "../io_devices/keyboard_mouse/mouse.h"
+#include "../io_devices/timer/timer.h"
 #include "../view/view.h"
+#include "node.h"
 #include "menu.h"
 #include "game.h"
 

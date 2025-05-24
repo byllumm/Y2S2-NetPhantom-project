@@ -9,6 +9,7 @@
 #define GREY        0xAAAAAA
 #define DARK_GREY   0x222222
 #define WHITE       0xFFFFFF
+#define BLACK       0x000000
 #define TRANSPARENT 0x123456
 
 #endif

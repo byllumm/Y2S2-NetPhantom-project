@@ -12,6 +12,9 @@
 #include "node.h"
 #include "security.h"
 
+extern Node *current_node;
+extern Node network_nodes[NODE_COUNT];
+
 uint32_t get_node_color(Node *node);
 
 void draw_node(Node *node);
@@ -21,6 +24,8 @@ void draw_timer(int time);
 
 void draw_security_label();
 void draw_security_bar(int level);
+
+void draw_terminal();
 
 bool is_mouse_over_node(Node *node);
 void handle_node_click(Node *nodes, int num_nodes);

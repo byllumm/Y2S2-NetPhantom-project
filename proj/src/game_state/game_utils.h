@@ -115,4 +115,6 @@ void setup_letters();
 void teardown_letters();
 Sprite *get_letter_sprite(char letter);
 
+char scancode_to_char(uint8_t scancode);
+
 #endif

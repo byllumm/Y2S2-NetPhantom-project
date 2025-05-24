@@ -137,3 +137,121 @@ Sprite *get_uppercase_letter_sprite(char letter) {
     default:  return NULL;
   }
 }
+
+void setup_letters() {
+  a_sprite = create_sprite((xpm_map_t) a_xpm);
+  b_sprite = create_sprite((xpm_map_t) b_xpm);
+  c_sprite = create_sprite((xpm_map_t) c_xpm);
+  d_sprite = create_sprite((xpm_map_t) d_xpm);
+  e_sprite = create_sprite((xpm_map_t) e_xpm);
+  f_sprite = create_sprite((xpm_map_t) f_xpm);
+  g_sprite = create_sprite((xpm_map_t) g_xpm);
+  h_sprite = create_sprite((xpm_map_t) h_xpm);
+  i_sprite = create_sprite((xpm_map_t) i_xpm);
+  j_sprite = create_sprite((xpm_map_t) j_xpm);
+  k_sprite = create_sprite((xpm_map_t) k_xpm);
+  l_sprite = create_sprite((xpm_map_t) l_xpm);
+  m_sprite = create_sprite((xpm_map_t) m_xpm);
+  n_sprite = create_sprite((xpm_map_t) n_xpm);
+  o_sprite = create_sprite((xpm_map_t) o_xpm);
+  p_sprite = create_sprite((xpm_map_t) p_xpm);
+  q_sprite = create_sprite((xpm_map_t) q_xpm);
+  r_sprite = create_sprite((xpm_map_t) r_xpm);
+  s_sprite = create_sprite((xpm_map_t) s_xpm);
+  t_sprite = create_sprite((xpm_map_t) t_xpm);
+  u_sprite = create_sprite((xpm_map_t) u_xpm);
+  v_sprite = create_sprite((xpm_map_t) v_xpm);
+  w_sprite = create_sprite((xpm_map_t) w_xpm);
+  x_sprite = create_sprite((xpm_map_t) x_xpm);
+  y_sprite = create_sprite((xpm_map_t) y_xpm);
+  z_sprite = create_sprite((xpm_map_t) z_xpm);
+  space_sprite = create_sprite((xpm_map_t) space_xpm);
+}
+
+void teardown_letters() {
+  destroy_sprite(a_sprite);
+  destroy_sprite(b_sprite);
+  destroy_sprite(c_sprite);
+  destroy_sprite(d_sprite);
+  destroy_sprite(e_sprite);
+  destroy_sprite(f_sprite);
+  destroy_sprite(g_sprite);
+  destroy_sprite(h_sprite);
+  destroy_sprite(i_sprite);
+  destroy_sprite(j_sprite);
+  destroy_sprite(k_sprite);
+  destroy_sprite(l_sprite);
+  destroy_sprite(m_sprite);
+  destroy_sprite(n_sprite);
+  destroy_sprite(o_sprite);
+  destroy_sprite(p_sprite);
+  destroy_sprite(q_sprite);
+  destroy_sprite(r_sprite);
+  destroy_sprite(s_sprite);
+  destroy_sprite(t_sprite);
+  destroy_sprite(u_sprite);
+  destroy_sprite(v_sprite);
+  destroy_sprite(w_sprite);
+  destroy_sprite(x_sprite);
+  destroy_sprite(y_sprite);
+  destroy_sprite(z_sprite);
+  destroy_sprite(space_sprite);
+}
+
+Sprite *get_letter_sprite(char letter) {
+  switch(letter) {
+
+    case 'a': return a_sprite;
+    case 'b': return b_sprite;
+    case 'c': return c_sprite;
+
+    case 'd': return d_sprite;
+    case 'e': return e_sprite;
+    case 'f': return f_sprite;
+
+    case 'g': return g_sprite;
+    case 'h': return h_sprite;
+    case 'i': return i_sprite;
+
+    case 'j': return j_sprite;
+    case 'k': return k_sprite;
+    case 'l': return l_sprite;
+
+    case 'm': return m_sprite;
+    case 'n': return n_sprite;
+    case 'o': return o_sprite;
+
+    case 'p': return p_sprite;
+    case 'q': return q_sprite;
+    case 'r': return r_sprite;
+    case 's': return s_sprite;
+
+    case 't': return t_sprite;
+    case 'u': return u_sprite;
+    case 'v': return v_sprite;
+
+    case 'w': return w_sprite;
+    case 'x': return x_sprite;
+    case 'y': return y_sprite;
+    case 'z': return z_sprite;
+
+    case ' ': return space_sprite;
+    
+    default:  return NULL;
+  }
+}
+
+char scancode_to_char(uint8_t scancode) {
+  static const char scancode_map[128] = {
+    [0x10] = 'q', [0x11] = 'w', [0x12] = 'e', [0x13] = 'r',
+    [0x14] = 't', [0x15] = 'y', [0x16] = 'u', [0x17] = 'i',
+    [0x18] = 'o', [0x19] = 'p', [0x1E] = 'a', [0x1F] = 's', 
+    [0x20] = 'd', [0x21] = 'f', [0x22] = 'g', [0x23] = 'h',
+    [0x24] = 'j', [0x25] = 'k', [0x26] = 'l', [0x2C] = 'z',
+    [0x2D] = 'x', [0x2E] = 'c', [0x2F] = 'v', [0x30] = 'b',
+    [0x31] = 'n', [0x32] = 'm', [0x39] = ' ',
+  };
+
+  if(scancode < 128) return scancode_map[scancode];
+  return 0;
+}
