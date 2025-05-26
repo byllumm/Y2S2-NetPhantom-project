@@ -13,15 +13,21 @@
 #include "../xpm/buttons/play_button_active.xpm"
 #include "../xpm/buttons/exit_button_normal.xpm"
 #include "../xpm/buttons/exit_button_active.xpm"
+#include "../xpm/buttons/retry_button_normal.xpm"
+#include "../xpm/buttons/retry_button_active.xpm"
+#include "../xpm/buttons/back_to_menu_button_normal.xpm"
+#include "../xpm/buttons/back_to_menu_button_active.xpm"
 
-extern Sprite *title_sprite;
-extern Sprite *play_button_normal_sprite;
-extern Sprite *exit_button_normal_sprite;
-extern Sprite *play_button_active_sprite;
-extern Sprite *exit_button_active_sprite;
+extern Sprite *header_sprite;
+extern Sprite *first_button_normal_sprite;
+extern Sprite *second_button_normal_sprite;
+extern Sprite *first_button_active_sprite;
+extern Sprite *second_button_active_sprite;
 
 void setup_menu();
 void teardown_menu();
+
+void update_menu_layout();
 
 bool is_mouse_over_buttons(int btn_x, int btn_y, Sprite* sprite);
 

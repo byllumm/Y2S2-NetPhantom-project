@@ -63,7 +63,8 @@ void update_mouse() {
   if(byte_index == 3) {
     mouse_sync_info();
 
-    if(current_state == STATE_MENU) {
+    if(current_state == STATE_MENU || current_state == STATE_GAME_WIN || current_state == STATE_GAME_LOSE) {
+      update_menu_layout();
       update_menu_mouse();
       draw_menu();
     }

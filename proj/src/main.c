@@ -9,7 +9,7 @@
 #include "io_devices/keyboard_mouse/mouse.h"
 #include "io_devices/videocard/graphics.h"
 
-GameState current_state = STATE_MENU;
+GameState current_state = STATE_GAME_LOSE;
 uint16_t remaining_time = 99;
 uint16_t security_level = 0;
 
@@ -69,8 +69,6 @@ int (proj_main_loop)(int argc, char *argv[]) {
   setup_numbers();
   setup_uppercase_letters();
   setup_letters();
-
-  draw_menu();
 
   int ipc_status, r;
   message msg;

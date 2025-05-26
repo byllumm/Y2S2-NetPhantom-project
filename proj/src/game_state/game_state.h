@@ -18,6 +18,8 @@ typedef struct {
 typedef enum {
   STATE_MENU,
   STATE_GAME,
+  STATE_GAME_WIN,
+  STATE_GAME_LOSE,
   STATE_EXIT
 } GameState;
 

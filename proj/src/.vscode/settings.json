@@ -10,6 +10,8 @@
     "*.xpm": "c",
     "sprite.h": "c",
     "mouse.h": "c",
-    "stdint.h": "c"
+    "stdint.h": "c",
+    "view.h": "c",
+    "graphics.h": "c"
   },
 }
