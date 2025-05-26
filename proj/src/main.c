@@ -90,27 +90,12 @@ int (proj_main_loop)(int argc, char *argv[]) {
             update_timer();
           }
 
-          
           if (msg.m_notify.interrupts & irqs.mouse) {
             update_mouse();
           }
 
           if(msg.m_notify.interrupts & irqs.keyboard) {
-            kbc_ih();
-
-            if(current_state == STATE_GAME) {
-              if(scancode < 0x80) {
-                char c = scancode_to_char(scancode);
-
-                if(c && command_len < 100) {
-                  command_buffer[command_len++] = c;
-                  command_buffer[command_len] = '\0';
-                }
-
-                draw_terminal();
-                draw_frame();
-              }
-            }
+            update_keyboard();
           }
         }
     }

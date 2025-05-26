@@ -1,7 +1,7 @@
 #include "game.h"
 
 Node *current_node = NULL;
-char command_buffer[101];
+char command_buffer[46];
 uint16_t command_len = 0;
 
 Node network_nodes[NODE_COUNT] = {
@@ -106,8 +106,8 @@ void draw_terminal() {
   draw_rectangle(25, 425, 750, 150, BLACK);
   draw_rectangle_outline(25, 390, 750, 185, GREY);
 
-  int text_x = 35;
-  int text_y = 435;
+  int text_x = 37;
+  int text_y = 445;
 
   for(int i = 0; i < command_len; i++) {
     Sprite *letter_sprite = get_letter_sprite(command_buffer[i]);
@@ -149,37 +149,37 @@ void handle_node_click(Node* nodes, int num_nodes) {
   }
 }
 
-void handle_command(Node *node, const char *command) {
+void handle_command(const char *command) {
 
   if(strcmp(command, "reroute traffic") == 0) {
     security_level--;
     return;
   }
 
-  if(node == NULL || node->state == NODE_HACKED) return;
+  if(current_node == NULL || current_node->state == NODE_HACKED) return;
 
-  switch(node->type) {
+  switch(current_node->type) {
     case NODE_FIREWALL:
       if(strcmp(command, "hack firewall") == 0) {
-        node->state = NODE_HACKED;
+        current_node->state = NODE_HACKED;
       }
       break;
 
     case NODE_ROUTER:
       if(strcmp(command, "bypass router") == 0) {
-        node->state = NODE_HACKED;
+        current_node->state = NODE_HACKED;
       }
       break;
 
     case NODE_DATABASE:
       if(strcmp(command, "decrypt database") == 0) {
-        node->state = NODE_HACKED;
+        current_node->state = NODE_HACKED;
       }
       break;
 
     case NODE_SERVER:
       if(strcmp(command, "crash server") == 0) {
-        node->state = NODE_HACKED;
+        current_node->state = NODE_HACKED;
       }
       break;
   }

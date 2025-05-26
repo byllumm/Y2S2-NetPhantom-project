@@ -14,7 +14,7 @@
 
 extern Node *current_node;
 extern Node network_nodes[NODE_COUNT];
-extern char command_buffer[101];
+extern char command_buffer[46];
 extern uint16_t command_len;
 
 uint32_t get_node_color(Node *node);
@@ -31,6 +31,6 @@ void draw_terminal();
 
 bool is_mouse_over_node(Node *node);
 void handle_node_click(Node *nodes, int num_nodes);
-void handle_command(Node *node, const char *command);
+void handle_command(const char *command);
 
 #endif

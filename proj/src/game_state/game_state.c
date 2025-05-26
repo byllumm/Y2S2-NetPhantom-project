@@ -22,6 +22,40 @@ void update_timer() {
   }
 }
 
+void update_keyboard() {
+  kbc_ih();
+
+  if(current_state == STATE_GAME) {
+    if(scancode < PRESS_CODE) {
+
+      if(scancode == ENTER_PRESS) {
+        // handle_command(command_buffer);
+        command_len = 0;
+        command_buffer[0] = '\0';
+      }
+
+      else {
+        char c = scancode_to_char(scancode);
+  
+        if(c && command_len < 45) {
+          command_buffer[command_len++] = c;
+          command_buffer[command_len] = '\0';
+        }
+      }
+    }
+
+    else if(scancode == BACKSPACE_RELEASE) {
+      if(command_len > 0) {
+        command_len--;
+        command_buffer[command_len] = '\0';
+      }
+    }
+
+    draw_terminal();
+    draw_frame();
+  }
+}
+
 void update_mouse() {
   mouse_ih();
   mouse_sync_bytes();

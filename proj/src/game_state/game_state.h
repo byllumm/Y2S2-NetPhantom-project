@@ -3,6 +3,7 @@
 
 #include "../io_devices/keyboard_mouse/mouse.h"
 #include "../io_devices/timer/timer.h"
+#include "../io_devices/keyboard_mouse/keyboard.h"
 #include "../view/view.h"
 #include "node.h"
 #include "menu.h"

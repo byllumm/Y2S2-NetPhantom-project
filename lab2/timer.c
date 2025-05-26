@@ -8,44 +8,43 @@
 int hook_id;
 int counter = 0;
 
-int (timer_set_frequency)(uint8_t timer, uint32_t freq) {
-  if(timer > 2){
+int(timer_set_frequency)(uint8_t timer, uint32_t freq) {
+
+  if(freq < 19 || freq > TIMER_FREQ || timer > 2) {
     return 1;
   }
 
-  uint8_t controlword;
-  if(timer_get_conf(timer, &controlword) != OK){
+  uint8_t controlWord;
+  if(timer_get_conf(timer, &controlWord) != OK) {
     return 1;
   }
 
-  uint16_t divisor = (uint16_t)(1193182 / freq);
+  uint16_t divisor = (uint16_t)(TIMER_FREQ / freq);
+  uint8_t newControlWord = (controlWord & 0x0F) | TIMER_LSB_MSB;
+  uint8_t lsb, msb;
 
-  uint8_t msb, lsb;
-
-  if(util_get_LSB(divisor, &lsb) != OK || util_get_MSB(divisor, &msb) != OK){
+  if(util_get_LSB(divisor, &lsb) != OK || util_get_MSB(divisor, &msb) != OK) {
     return 1;
   }
 
-  uint8_t newcontrolword = (controlword & 0x0F) | TIMER_LSB_MSB;
-
-  if(timer == 0){
-    newcontrolword |= TIMER_SEL0;
+  if(timer == 0) {
+    newControlWord |= TIMER_SEL0;
   }
-  else if(timer == 1){
-    newcontrolword |= TIMER_SEL1;
+  else if(timer == 1) {
+    newControlWord |= TIMER_SEL1;
   }
-  else if(timer == 2){
-    newcontrolword |= TIMER_SEL2;
+  else if(timer == 2) {
+    newControlWord |= TIMER_SEL2;
   }
-  else{
+  else {
     return 1;
   }
 
-  if(sys_outb(TIMER_CTRL, newcontrolword) != OK){
+  if(sys_outb(TIMER_CTRL, newControlWord) != OK) {
     return 1;
   }
-
-  if(sys_outb(TIMER_0 + timer, lsb) != OK || sys_outb(TIMER_0 + timer, msb) != OK){
+  
+  if(sys_outb(TIMER_0 + timer, lsb) != OK || sys_outb(TIMER_0 + timer, msb) != OK) {
     return 1;
   }
 

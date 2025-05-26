@@ -40,4 +40,8 @@
 
 #define DELAY_US 20000
 
+#define PRESS_CODE        0x80
+#define BACKSPACE_RELEASE 0x8E
+#define ENTER_PRESS       0x1C     
+
 #endif

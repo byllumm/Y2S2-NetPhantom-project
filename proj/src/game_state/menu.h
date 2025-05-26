@@ -7,6 +7,8 @@
 #include "../view/view.h"
 #include "../view/colors.h"
 #include "../xpm/title.xpm"
+#include "../xpm/game_over.xpm"
+#include "../xpm/you_win.xpm"
 #include "../xpm/buttons/play_button_normal.xpm"
 #include "../xpm/buttons/play_button_active.xpm"
 #include "../xpm/buttons/exit_button_normal.xpm"
