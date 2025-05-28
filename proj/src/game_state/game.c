@@ -12,16 +12,15 @@ Node *current_node = NULL;
 char command_buffer[46];
 uint16_t command_len = 0;
 
-Node network_nodes[NODE_COUNT] = 
-{
-  {100, 200, 30, NODE_FIREWALL, NODE_DEFAULT},
-  {300, 100, 30, NODE_ROUTER, NODE_DEFAULT},
-  {300, 200, 30, NODE_SERVER, NODE_DEFAULT},
-  {200, 300, 30, NODE_ROUTER, NODE_DEFAULT},
-  {450, 100, 30, NODE_FIREWALL, NODE_DEFAULT},
-  {400, 300, 30, NODE_DATABASE, NODE_DEFAULT},
-  {600, 175, 30, NODE_SERVER, NODE_DEFAULT}
-};
+Node network_nodes[NODE_COUNT] =
+  {
+    {100, 200, 30, NODE_FIREWALL, NODE_DEFAULT},
+    {300, 100, 30, NODE_ROUTER, NODE_DEFAULT},
+    {300, 200, 30, NODE_SERVER, NODE_DEFAULT},
+    {200, 300, 30, NODE_ROUTER, NODE_DEFAULT},
+    {450, 100, 30, NODE_FIREWALL, NODE_DEFAULT},
+    {400, 300, 30, NODE_DATABASE, NODE_DEFAULT},
+    {600, 175, 30, NODE_SERVER, NODE_DEFAULT}};
 
 void draw_feedback_ball() {
   uint32_t color;
@@ -149,6 +148,14 @@ bool is_mouse_over_node(Node *node) {
   return dx * dx + dy * dy <= node->radius * node->radius;
 }
 
+bool all_nodes_hacked() {
+  for (int i = 0; i < NODE_COUNT; i++) {
+    if (network_nodes[i].state != NODE_HACKED)
+      return false;
+  }
+  return true;
+}
+
 void handle_node_click(Node *nodes, int num_nodes) {
   if (!mouse_info.left_button)
     return;
@@ -158,12 +165,15 @@ void handle_node_click(Node *nodes, int num_nodes) {
 
       if (current_node != &nodes[i]) {
 
-        if (current_node != NULL) {
+        if (current_node != NULL && current_node->state == NODE_SELECTED) {
           current_node->state = NODE_DEFAULT;
         }
 
         current_node = &nodes[i];
-        current_node->state = NODE_SELECTED;
+        if (current_node->state != NODE_HACKED) {
+          current_node->state = NODE_SELECTED;
+          feedback_status = FEEDBACK_NONE;
+        }
       }
 
       return;
@@ -187,8 +197,7 @@ void handle_command(const char *command) {
         current_node->state = NODE_HACKED;
         feedback_status = FEEDBACK_CORRECT;
       }
-      else
-      {
+      else {
         feedback_status = FEEDBACK_INCORRECT;
       }
       break;
@@ -198,8 +207,7 @@ void handle_command(const char *command) {
         current_node->state = NODE_HACKED;
         feedback_status = FEEDBACK_CORRECT;
       }
-      else
-      {
+      else {
         feedback_status = FEEDBACK_INCORRECT;
       }
       break;
@@ -209,8 +217,7 @@ void handle_command(const char *command) {
         current_node->state = NODE_HACKED;
         feedback_status = FEEDBACK_CORRECT;
       }
-      else
-      {
+      else {
         feedback_status = FEEDBACK_INCORRECT;
       }
       break;
@@ -220,10 +227,12 @@ void handle_command(const char *command) {
         current_node->state = NODE_HACKED;
         feedback_status = FEEDBACK_CORRECT;
       }
-      else
-      {
+      else {
         feedback_status = FEEDBACK_INCORRECT;
       }
       break;
+  }
+  if (all_nodes_hacked()) {
+    current_state = STATE_GAME_WIN;
   }
 }
