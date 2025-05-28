@@ -19,6 +19,7 @@ extern uint16_t command_len;
 
 uint32_t get_node_color(Node *node);
 
+void draw_feedback_ball();
 void draw_node(Node *node);
 void draw_network_map();
 

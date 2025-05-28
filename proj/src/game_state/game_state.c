@@ -9,6 +9,7 @@ void update_timer() {
       remaining_time--;
       draw_timer(remaining_time);
       draw_frame();
+      draw_feedback_ball();
     }
   }
 
@@ -17,6 +18,7 @@ void update_timer() {
     if(current_state == STATE_GAME) {
       security_level++;
       draw_security_bar(security_level);
+      draw_feedback_ball();
       draw_frame();
     }
   }
@@ -29,7 +31,7 @@ void update_keyboard() {
     if(scancode < PRESS_CODE) {
 
       if(scancode == ENTER_PRESS) {
-        // handle_command(command_buffer);
+        handle_command(command_buffer);
         command_len = 0;
         command_buffer[0] = '\0';
       }
@@ -52,6 +54,7 @@ void update_keyboard() {
     }
 
     draw_terminal();
+    draw_feedback_ball();
     draw_frame();
   }
 }
@@ -79,6 +82,7 @@ void update_mouse() {
     }
 
     draw_mouse();
+    draw_feedback_ball();
     draw_frame();
     byte_index = 0;
   }
