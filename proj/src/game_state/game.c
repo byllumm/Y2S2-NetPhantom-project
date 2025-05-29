@@ -237,3 +237,16 @@ void handle_command(const char *command) {
     current_state = STATE_GAME_WIN;
   }
 }
+
+void reset_game_state() {
+  remaining_time = 99;
+  security_level = 0;
+  feedback_status = FEEDBACK_NONE;
+  current_node = NULL;
+  command_len = 0;
+  command_buffer[0] = '\0';
+
+  for (int i = 0; i < NODE_COUNT; i++) {
+    network_nodes[i].state = NODE_DEFAULT;
+  }
+}

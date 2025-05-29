@@ -1,4 +1,5 @@
 #include "menu.h"
+#include "game.h"
 
 Sprite *header_sprite = NULL;
 Sprite *first_button_normal_sprite = NULL;
@@ -102,13 +103,21 @@ void update_menu_mouse() {
 
   if(mouse_info.left_button) {
     if(current_state == STATE_MENU) {
-      if(first_hovered) current_state = STATE_GAME;
-      else if (second_hovered) current_state = STATE_EXIT;
+      if(first_hovered)
+      {
+         reset_game_state();
+        current_state = STATE_GAME;
+      }
+        else if (second_hovered) current_state = STATE_EXIT;
     }
 
     else if(current_state == STATE_GAME_WIN || current_state == STATE_GAME_LOSE) {
-      if(first_hovered) current_state = STATE_GAME;
-      else if(second_hovered) current_state = STATE_MENU;
+      if(first_hovered)
+      {
+        reset_game_state();
+        current_state = STATE_GAME;
+      }
+        else if(second_hovered) current_state = STATE_MENU;
     }
   }
 }

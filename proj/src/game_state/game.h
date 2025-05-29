@@ -35,4 +35,6 @@ bool is_mouse_over_node(Node *node);
 void handle_node_click(Node *nodes, int num_nodes);
 void handle_command(const char *command);
 
+void reset_game_state();
+
 #endif
