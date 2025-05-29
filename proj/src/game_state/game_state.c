@@ -3,8 +3,10 @@
 void update_timer() {
   timer_int_handler();
 
-  if(timer_counter % 60 == 0) {
 
+  
+  if(timer_counter % 60 == 0) {
+    
     if(current_state == STATE_GAME) {
       remaining_time--;
       draw_timer(remaining_time);
@@ -12,15 +14,27 @@ void update_timer() {
       draw_feedback_ball();
     }
   }
-
+  
   if(timer_counter % (60 * 3) == 0) {
-
+    
     if(current_state == STATE_GAME) {
       security_level++;
       draw_security_bar(security_level);
       draw_feedback_ball();
       draw_frame();
+
+      if(security_level == MAX_SECURITY_LEVEL)
+        current_state = STATE_GAME_LOSE;
+        
     }
+  }
+
+  if(remaining_time == 0)
+  {
+    current_state = STATE_GAME_LOSE;
+    update_menu_layout();
+      update_menu_mouse();
+      draw_menu();
   }
 }
 

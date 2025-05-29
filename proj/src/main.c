@@ -9,7 +9,7 @@
 #include "io_devices/keyboard_mouse/mouse.h"
 #include "io_devices/videocard/graphics.h"
 
-GameState current_state = STATE_GAME_LOSE;
+GameState current_state = STATE_MENU;
 uint16_t remaining_time = 99;
 uint16_t security_level = 0;
 
