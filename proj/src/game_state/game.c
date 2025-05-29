@@ -184,7 +184,12 @@ void handle_node_click(Node *nodes, int num_nodes) {
 void handle_command(const char *command) {
 
   if (strcmp(command, "reroute traffic") == 0) {
-    security_level= security_level-2;
+    if(security_level > 4) {
+      security_level= security_level-4;
+    }
+    else {
+      security_level = 0;
+    }
     draw_security_bar(security_level);
     return;
   }

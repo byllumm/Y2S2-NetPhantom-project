@@ -92,11 +92,11 @@ void update_mouse() {
       draw_network_map();
       draw_timer(remaining_time);
       draw_security_bar(security_level);
+      draw_feedback_ball();
       draw_terminal();
     }
 
     draw_mouse();
-    draw_feedback_ball();
     draw_frame();
     byte_index = 0;
   }
