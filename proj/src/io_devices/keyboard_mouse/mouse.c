@@ -70,11 +70,11 @@ void (mouse_sync_info)() {
     delta_y = mouse_info.y - mouse_bytes[2];
   }
 
-    if (delta_x < 0 || delta_x > mode_info.XResolution || delta_y < 0 || delta_y > mode_info.YResolution) {
-      return;
-    }
-    mouse_info.x = delta_x;
-    mouse_info.y = delta_y;
+  if (delta_x < 0 || delta_x > mode_info.XResolution || delta_y < 0 || delta_y > mode_info.YResolution) {
+    return;
+  }
+  mouse_info.x = delta_x;
+  mouse_info.y = delta_y;
 }
 
 int (mouse_write)(uint8_t command) {

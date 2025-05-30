@@ -19,21 +19,20 @@ void update_timer() {
       security_level++;
       draw_security_bar(security_level);
       draw_feedback_ball();
-      draw_frame();
 
       if (security_level == MAX_SECURITY_LEVEL) {
         current_state = STATE_GAME_LOSE;
         update_menu_layout();
         draw_menu();
-        draw_frame();
       }
       
       if (remaining_time == 0) {
         current_state = STATE_GAME_LOSE;
         update_menu_layout();
         draw_menu();
-        draw_frame();
       }
+
+      draw_frame();
     }
   }
 }
@@ -67,8 +66,10 @@ void update_keyboard() {
       }
     }
 
+    draw_network_map();
     draw_terminal();
     draw_feedback_ball();
+    draw_mouse();
     draw_frame();
   }
 }

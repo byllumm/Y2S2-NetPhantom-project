@@ -90,6 +90,8 @@ Sprite *get_number_sprite(char digit) {
     case '7': return seven_sprite;
     case '8': return eight_sprite;
     case '9': return nine_sprite;
+    case ':': return colon_sprite;
+    case '-': return hifen_sprite;
     default:  return NULL;
   }
 }
