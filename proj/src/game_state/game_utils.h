@@ -115,7 +115,7 @@ void setup_numbers();
 
 /**
  * 
- * @brief destroí os sprites 0 a 9
+ * @brief destrói os sprites 0 a 9
  */
 
 void teardown_numbers();
@@ -139,7 +139,7 @@ void setup_uppercase_letters();
 
 /**
  * 
- * @brief destroí os sprites das letras maíusculas
+ * @brief destrói os sprites das letras maíusculas
  */
 
 void teardown_uppercase_letters();
@@ -162,7 +162,7 @@ void setup_letters();
 
 /**
  * 
- * @brief destroí os sprites das letras minúsculas, espaço e seta
+ * @brief destrói os sprites das letras minúsculas, espaço e seta
  */
 
 void teardown_letters();

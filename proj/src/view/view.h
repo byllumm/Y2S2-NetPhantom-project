@@ -20,7 +20,7 @@ void setup_view();
 
 /**
  * 
- * @brief destroí o sprite do rato
+ * @brief destrói o sprite do rato
  * 
  */
 

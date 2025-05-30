@@ -21,7 +21,7 @@ Sprite *create_sprite(xpm_map_t sprite);
 
 /**
  * 
- * @brief destroi um sprite
+ * @brief destrói um sprite
  * @param sprite pointer para o sprite que vai ser destruído
  * 
  */
