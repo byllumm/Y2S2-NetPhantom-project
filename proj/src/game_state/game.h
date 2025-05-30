@@ -30,6 +30,8 @@ void draw_security_bar(int level);
 
 void draw_terminal();
 
+const char* get_expected_command(NodeType type) ;
+
 bool all_nodes_hacked();
 bool is_mouse_over_node(Node *node);
 void handle_node_click(Node *nodes, int num_nodes);

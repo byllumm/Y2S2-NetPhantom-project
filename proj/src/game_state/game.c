@@ -123,10 +123,33 @@ void draw_security_bar(int level) {
   }
 }
 
+const char *get_expected_command(NodeType type) {
+  switch (type) {
+    case NODE_FIREWALL: return "hack firewall";
+    case NODE_ROUTER: return "bypass router";
+    case NODE_DATABASE: return "decrypt database";
+    case NODE_SERVER: return "crash server";
+    default: return "";
+  }
+}
+
 void draw_terminal() {
-  draw_rectangle(25, 390, 750, 35, GREY);
   draw_rectangle(25, 425, 750, 150, BLACK);
   draw_rectangle_outline(25, 390, 750, 185, GREY);
+
+  int hint_x = 37;
+  int hint_y = 400;
+  if (current_node != NULL && current_node->state == NODE_SELECTED) {
+    const char *expected = get_expected_command(current_node->type);
+    for (int i = 0; expected[i] != '\0'; i++) {
+      Sprite *letter_sprite = get_letter_sprite(expected[i]);
+      if (letter_sprite) {
+        draw_sprite(letter_sprite, hint_x, hint_y);
+        hint_x += letter_sprite->width;
+      }
+    }
+  }
+
   int text_x = 37;
   int text_y = 445;
 
@@ -184,8 +207,8 @@ void handle_node_click(Node *nodes, int num_nodes) {
 void handle_command(const char *command) {
 
   if (strcmp(command, "reroute traffic") == 0) {
-    if(security_level > 4) {
-      security_level= security_level-4;
+    if (security_level > 4) {
+      security_level = security_level - 4;
     }
     else {
       security_level = 0;

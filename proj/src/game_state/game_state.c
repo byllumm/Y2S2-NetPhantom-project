@@ -3,48 +3,48 @@
 void update_timer() {
   timer_int_handler();
 
+  if (timer_counter % 60 == 0) {
 
-  
-  if(timer_counter % 60 == 0) {
-    
-    if(current_state == STATE_GAME) {
+    if (current_state == STATE_GAME) {
       remaining_time--;
       draw_timer(remaining_time);
       draw_frame();
       draw_feedback_ball();
     }
   }
-  
-  if(timer_counter % (60 * 3) == 0) {
-    
-    if(current_state == STATE_GAME) {
+
+  if (timer_counter % (60 * 3) == 0) {
+
+    if (current_state == STATE_GAME) {
       security_level++;
       draw_security_bar(security_level);
       draw_feedback_ball();
       draw_frame();
 
-      if(security_level == MAX_SECURITY_LEVEL)
+      if (security_level == MAX_SECURITY_LEVEL) {
         current_state = STATE_GAME_LOSE;
-        
+        update_menu_layout();
+        // update_menu_mouse();
+        draw_menu();
+      }
     }
   }
 
-  if(remaining_time == 0)
-  {
+  if (remaining_time == 0) {
     current_state = STATE_GAME_LOSE;
     update_menu_layout();
-      update_menu_mouse();
-      draw_menu();
+    // update_menu_mouse();
+    draw_menu();
   }
 }
 
 void update_keyboard() {
   kbc_ih();
 
-  if(current_state == STATE_GAME) {
-    if(scancode < PRESS_CODE) {
+  if (current_state == STATE_GAME) {
+    if (scancode < PRESS_CODE) {
 
-      if(scancode == ENTER_PRESS) {
+      if (scancode == ENTER_PRESS) {
         handle_command(command_buffer);
         command_len = 0;
         command_buffer[0] = '\0';
@@ -52,16 +52,16 @@ void update_keyboard() {
 
       else {
         char c = scancode_to_char(scancode);
-  
-        if(c && command_len < 45) {
+
+        if (c && command_len < 45) {
           command_buffer[command_len++] = c;
           command_buffer[command_len] = '\0';
         }
       }
     }
 
-    else if(scancode == BACKSPACE_RELEASE) {
-      if(command_len > 0) {
+    else if (scancode == BACKSPACE_RELEASE) {
+      if (command_len > 0) {
         command_len--;
         command_buffer[command_len] = '\0';
       }
@@ -77,16 +77,16 @@ void update_mouse() {
   mouse_ih();
   mouse_sync_bytes();
 
-  if(byte_index == 3) {
+  if (byte_index == 3) {
     mouse_sync_info();
 
-    if(current_state == STATE_MENU || current_state == STATE_GAME_WIN || current_state == STATE_GAME_LOSE) {
+    if (current_state == STATE_MENU || current_state == STATE_GAME_WIN || current_state == STATE_GAME_LOSE) {
       update_menu_layout();
       update_menu_mouse();
       draw_menu();
     }
 
-    if(current_state == STATE_GAME) {
+    if (current_state == STATE_GAME) {
       handle_node_click(network_nodes, NODE_COUNT);
       clear_screen(DARK_GREY);
       draw_network_map();
