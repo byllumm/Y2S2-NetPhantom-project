@@ -32,8 +32,3 @@ int rtc_read(rtc_time_t *time) {
     return 0;
 }
 
-// void rtc_format_datetime(const rtc_time_t *time, char *buf, size_t bufsize) {
-//     snprintf(buf, bufsize, "%02d/%02d/20%02d %02d:%02d:%02d",
-//              time->day, time->month, time->year,
-//              time->hours, time->minutes, time->seconds);
-// }
