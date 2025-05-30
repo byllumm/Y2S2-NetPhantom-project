@@ -13,6 +13,7 @@ typedef struct {
   int timer;
   int keyboard;
   int mouse;
+  int rtc;
 } IrqSet;
 
 typedef enum {

@@ -24,17 +24,17 @@ void update_timer() {
       if (security_level == MAX_SECURITY_LEVEL) {
         current_state = STATE_GAME_LOSE;
         update_menu_layout();
-        // update_menu_mouse();
         draw_menu();
+        draw_frame();
+      }
+      
+      if (remaining_time == 0) {
+        current_state = STATE_GAME_LOSE;
+        update_menu_layout();
+        draw_menu();
+        draw_frame();
       }
     }
-  }
-
-  if (remaining_time == 0) {
-    current_state = STATE_GAME_LOSE;
-    update_menu_layout();
-    // update_menu_mouse();
-    draw_menu();
   }
 }
 
