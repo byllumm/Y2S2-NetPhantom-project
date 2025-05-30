@@ -31,7 +31,3 @@ int rtc_read(rtc_time_t *time) {
     time->year    = bcd_to_bin(rtc_read_reg(RTC_YEAR));
     return 0;
 }
-<<<<<<< HEAD
-
-=======
->>>>>>> 33dda69ff4e1788c5976b3e4cecd62f84c588cb5
