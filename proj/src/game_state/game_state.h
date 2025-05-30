@@ -27,8 +27,21 @@ extern GameState current_state;
 extern uint16_t remaining_time;
 extern uint16_t security_level;
 
+/**
+ * atualiza o timer para atualizar o tempo restante(diminui), aumentar a barra de segurança e verificar se o tempo terminou ou a barra de segurança atingiu o máximo
+ */
 void update_timer();
+
+/**
+ * trata da o que vem do teclado enquanto o jogo está no STATE GAME ou seja só quando se está a jogar, interpreta a tecla que o jogador está a clicar e atualiza o comando no terminal
+ */
+
 void update_keyboard();
+
+/**
+ * atualiza a interface do jogo conforme o estado
+ */
+
 void update_mouse();
 
 #endif
