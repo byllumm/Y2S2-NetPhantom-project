@@ -1,3 +1,7 @@
+/**
+ * @file timer.h
+ * @brief Interface para manipulação do timer 8254 do sistema.
+ */
 #ifndef _TIMER_H_
 #define _TIMER_H_
 
@@ -9,53 +13,38 @@
 extern int timer_counter;
 
 /**
- * 
- * @brief subscreve interrupções do timer
- * @param bit_no é um pointer que se vai guardar o bit mask da interrupçao
- * @return 0 em caso de sucesso ou 1 no caso do bit_no não ser válido ou se falhar ao subscrever ao IRQ do timer0
- * 
+ * @brief Subscreve interrupções do timer. Regista a interrupção do timer0 no sistema.
+ * @param bit_no Pointer para guardar o bit mask da interrupção.
+ * @return 0 em caso de sucesso, 1 se bit_no for NULL ou falhar a subscrição.
  */
-
 int (timer_subscribe_int)(uint8_t *bit_no);
 
 /**
- * 
- * @brief cancela a subscrição da interrupção
- * @return 0 em caso de sucesso ou 1 no caso da remoção da interrupção falhar
- * 
+ * @brief Cancela a subscrição da interrupção do timer. Remove a subscrição anteriormente registada da interrupção do timer0.
+ * @return 0 em caso de sucesso, 1 se a remoção da interrupção falhar.
  */
-
 int (timer_unsubscribe_int)();
 
-/**
- * 
- * @brief é o handler das interrupções do timer
- * 
- */
 
+/**
+ * @brief Handler das interrupções do timer. Incrementa o contador global de interrupções do timer.
+ */
 void (timer_int_handler)();
 
 /**
- * 
- * @brief consultamos a configuração do timer
- * @param timer indica qual dos 3 timers é(0,1,2)
- * @param st pointer onde o byte de status vai ser guardado
- * @return 0 em caso de sucesso(se o util_sys_inb tiver sucesso) ou 1 se timer for maior que 2 ou se o envio do read back falhar ou se o
- * util_sys_inb não obtiver sucesso
- * 
+ * @brief Consulta a configuração atual do timer. Envia o comando Read-Back para o timer selecionado e lê o byte de status.
+ * @param timer Número do timer (0, 1 ou 2).
+ * @param st Pointer para guardar o byte de status lido.
+ * @return 0 em caso de sucesso, 1 se timer inválido, st NULL, falha no envio ou leitura.
  */
-
 int (timer_get_conf)(uint8_t timer, uint8_t *st);
 
 /**
- * 
- * @brief coloca a frequencia do timer para a frequencia dada
- * @param timer indica qual dos 3 timers vai ser usado
- * @param freq é a frequencia que vai ser usada para o colocar no timer
- * @return 0 em caso de sucesso e 1 se os parametros forem inválidos ou se não consegue consultar a configuração do timer
- * 
+ * @brief Define a frequência do timer. Calcula o divisor necessário para a frequência desejada e reconfigura o timer selecionado para essa frequência.
+ * @param timer Número do timer (0, 1 ou 2).
+ * @param freq Frequência desejada (Hz).
+ * @return 0 em caso de sucesso, 1 se parâmetros inválidos ou falha na configuração.
  */
-
 int (timer_set_frequency)(uint8_t timer, uint32_t freq);
 
 #endif

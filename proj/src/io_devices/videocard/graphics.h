@@ -1,3 +1,7 @@
+/**
+ * @file graphics.h
+ * @brief Interface para o controlo do modo gráfico.
+ */
 #ifndef _GRAPHICS_H_
 #define _GRAPHICS_H_
 
@@ -5,162 +9,132 @@
 #include <stdint.h>
 #include "VBE.h"
 
-extern vbe_mode_info_t mode_info;
-extern uint8_t* frame_buffer;
-extern uint8_t* back_buffer;
-extern unsigned int vram_size;
 
+extern vbe_mode_info_t mode_info;    /**< Informações do modo gráfico atual */
+extern uint8_t* frame_buffer;        /**< Ponteiro para o buffer de vídeo (VRAM) */
+extern uint8_t* back_buffer;         /**< Buffer auxiliar para desenho */
+extern unsigned int vram_size;       /**< Tamanho da VRAM em bytes */
 
 /**
- * 
- * @brief configura o modo gráfico
- * @param mode é o modo em que vamos pôr o gráfico
- * @return 0 em caso de sucesso e 1 em caso de a system call falhar
- * 
+ * @brief Configura o modo gráfico. Define o modo gráfico usando a BIOS via interrupção 0x10.
+ * @param mode Modo gráfico a configurar.
+ * @return 0 em sucesso, 1 em caso de erro.
  */
-
 int (set_graphics_mode)(uint16_t mode);
 
-/**
- * 
- * @brief mapeia o frame buffer para o acesso direto ao ecra
- * (VRAM)
- * @param mode é o modo que vai ser usado para configurar o mapeamento
- * @return 0 em caso de sucesso e 1 no caso de falhar ao preencher o mode_info ou se o pedido para aceder á memoria fisica falhar ou se a alocaçao de memoria 
- * virtual falhar ou se falhar alocar memoria para o back_buffer(cópia do que vai para o VRAM)
- * 
- */
 
+/**
+ * @brief Mapeia o frame buffer para acesso direto à VRAM. Obtém informações do modo gráfico, mapeia a memória física da VRAM para o espaço de endereçamento do processo e aloca um back buffer.
+ * @param mode Modo gráfico para configurar o mapeamento.
+ * @return 0 em sucesso, 1 em caso de falha.
+ */
 int (set_frame_buffer)(uint16_t mode);
 
 /**
- * 
- * @brief coloca uma certa cor no pixel indicado por x e y
- * @param x coordenada horizontal do pixel que queremos colocar a cor
- * @param  y coordenada vertical do pixel que queremos colocar a cor
- * @param color que se quer por no pixel
- * @return 0 em caso de sucesso e 1 se x ou y estiver fora dos limites ou se a cópia dos bytes da cor para o buffer falhar
- * 
+ * @brief Desenha um pixel no buffer de vídeo. Coloca a cor especificada no pixel (x, y) no back_buffer.
+ * @param x Coordenada horizontal do pixel.
+ * @param y Coordenada vertical do pixel.
+ * @param color Cor a desenhar (formato depende do modo gráfico).
+ * @return 0 em sucesso, 1 se coordenadas inválidas ou falha na cópia.
  */
-
 int draw_pixel(uint16_t x, uint16_t y, uint32_t color);
 
-/**
- * 
- * @brief desenha uma linha horizontal
- * @param x coordenada horizontal inicial da linha
- * @param y coordenada vertical da linha
- * @param len é a distancia da linha
- * @param color é a cor que se vai colocar nos pixels da linha
- * @return 0 em caso de sucesso e 1 se draw pixel falhar que indicaria que ou x ou y(ou os dois) estaria fora dos limites ou que a cópia dos bytes para o buffer falhou
- * 
- */
 
+/**
+ * @brief Desenha uma linha horizontal. Desenha uma linha horizontal de comprimento `len` que começa em (x, y).
+ * @param x Coordenada horizontal inicial.
+ * @param y Coordenada vertical da linha.
+ * @param len Comprimento da linha.
+ * @param color Cor da linha.
+ * @return 0 em sucesso, 1 se draw_pixel falhar.
+ */
 int (draw_hline)(uint16_t x, uint16_t y, uint16_t len, uint32_t color);
 
 /**
- * 
- * @brief desenha uma linha vertical
- * @param x coordenada horizontal da linha
- * @param y coordenada vertical inicial da linha
- * @param len é a distancia da linha
- * @param color é a cor que se vai colocar nos pixels da linha
- * @return 0 em caso de sucesso ou 1 se draw pixel falhar que indicaria que ou x ou y(ou os dois) estaria fora dos limites ou que a cópia dos bytes para o buffer falhou
- * 
+ * @brief Desenha uma linha vertical. Desenha uma linha vertical de comprimento `len` começando em (x, y).
+ * @param x Coordenada horizontal da linha.
+ * @param y Coordenada vertical inicial.
+ * @param len Comprimento da linha.
+ * @param color Cor da linha.
+ * @return 0 em sucesso, 1 se draw_pixel falhar.
  */
-
 int draw_vline(uint16_t x, uint16_t y, uint16_t len, uint32_t color);
 
 /**
- * 
- * @brief desenha um retângulo
- * @param x coordenada horizontal incial do retangulo(será a de menor valor)
- * @param y coordenada vertical inicial do retangulo(será a de menor valor)
- * @param width é a largura do retangulo(o retangulo vai estar entre x e x+width)
- * @param height é a altura do retangulo(o retangulo vai estar entre y e y+height)
- * @param color é a cor que se vai colocar nos pixels do retangulo
- * @return 0 em caso de sucesso ou 1 se desenhar a linha horizontal falhar
- * 
+ * @brief Desenha um retângulo preenchido. Desenha um retângulo preenchido com a cor especificada. 
+ * @param x Coordenada horizontal do canto superior esquerdo.
+ * @param y Coordenada vertical do canto superior esquerdo.
+ * @param width Largura do retângulo.
+ * @param height Altura do retângulo.
+ * @param color Cor do retângulo.
+ * @return 0 em sucesso, 1 se draw_hline falhar.
  */
-
 int (draw_rectangle)(uint16_t x, uint16_t y, uint16_t width, uint16_t height, uint32_t color);
 
 /**
- * 
- * @brief desenha o contorno do retangulo
- * @param x coordenada horizontal inicial do retangulo(vai ser usada para o inicio da linha horizontal com altura y)
- * @param y coordenada vertical inicial do retangulo(vai ser para o inicio da linha vertical com com coordenada no eixo x =x)
- * @param width é a largura do retangulo(vai ser usada para definir o limite das linhas horizontais do contorno)
- * @param height é a altura do retangulo(vai ser usada para definir o limite das linhas verticais do contorno)
- * @param color é a cor para o contorno do retangulo 
- * @return 0 em caso de sucesso e 1 no caso de alguma das linhas do contorno falhar a ser desenhada
- * 
+ * @brief Desenha o contorno de um retângulo. Desenha as bordas do retângulo especificado com a cor dada. 
+ * @param x Coordenada horizontal do canto superior esquerdo.
+ * @param y Coordenada vertical do canto superior esquerdo.
+ * @param width Largura do retângulo.
+ * @param height Altura do retângulo.
+ * @param color Cor do contorno.
+ * @return 0 em sucesso, 1 se alguma linha falhar.
  */
-
 int draw_rectangle_outline(uint16_t x, uint16_t y, uint16_t width, uint16_t height, uint32_t color);
 
-/**
- * 
- * @brief desenha um circulo
- * @param cx coordenada horizontal do centro do circulo
- * @param cy coordenada vertical do centro do circulo
- * @param radius é o raio do circulo
- * @param color é a cor de que o circulo vai ficar pintado
- * @return 0 em caso de sucesso e 1 se uma das vezes que draw pixel for chamada falhar
- * 
- */
 
+/**
+ * @brief Desenha um círculo preenchido. Desenha um círculo sólido centrado em (cx, cy) com o raio e cor dados.
+ * @param cx Coordenada horizontal do centro.
+ * @param cy Coordenada vertical do centro.
+ * @param radius Raio do círculo.
+ * @param color Cor do círculo.
+ * @return 0 em sucesso, 1 se draw_pixel falhar.
+ */
 int draw_circle(uint16_t cx, uint16_t cy, uint16_t radius, uint32_t color);
 
-/**
- * 
- * @brief 
- * @param cx coordenada horizontal do centro da circunferencia
- * @param cy coordenada vertical do centro da circunferencia
- * @param radius é o raio da circunferencia
- * @param color é a cor de que a circunferencia vai ser pintada
- * @return 0 em caso de sucesso e 1 se uma das vezes que draw pixel for chamada falhar
- * 
- */
 
+/**
+ * @brief Desenha uma circunferência (contorno do círculo). Desenha apenas o contorno da circunferência centrada em (cx, cy).
+ * @param cx Coordenada horizontal do centro.
+ * @param cy Coordenada vertical do centro.
+ * @param radius Raio da circunferência.
+ * @param color Cor da circunferência.
+ * @return 0 em sucesso, 1 se draw_pixel falhar.
+ */
 int draw_circunference(uint16_t cx, uint16_t cy, uint16_t radius, uint32_t color);
 
-/**
- * 
- * @brief desenha um pixel grosso que basicamente tem 3 pixels no eixo x e 3 no eixo y
- * @param x coordenada horizontal que fica no centro do pixel
- * @param y coordenada vertical que fica no centro do pixel
- * @param color vai ser a cor do pixel 
- * @return 0 em caso de sucesso e 1 se um dos draw pixel falhar
- * 
- */
 
+/**
+ * @brief Desenha um pixel grosso (3x3 pixels). Desenha um pixel "grosso" centrado em (x, y) com cor especificada.
+ *
+ * @param x Coordenada horizontal do centro.
+ * @param y Coordenada vertical do centro.
+ * @param color Cor do pixel.
+ * @return 0 em sucesso, 1 se algum draw_pixel falhar.
+ */
 int draw_thick_pixel(int x, int y, uint32_t color);
 
-/**
- * 
- * @brief 
- * @param x0
- * @param y0
- * @param x1
- * @param y1
- * @param color
- * @return 
- * 
- */
 
+/**
+ * @brief Desenha uma linha entre dois pontos. Utiliza algoritmo de Bresenham para desenhar uma linha de (x0,y0) a (x1,y1). Os pixels desenhados são grossos (3x3).
+ * @param x0 Coordenada horizontal do ponto inicial.
+ * @param y0 Coordenada vertical do ponto inicial.
+ * @param x1 Coordenada horizontal do ponto final.
+ * @param y1 Coordenada vertical do ponto final.
+ * @param color Cor da linha.
+ * @return 0 em sucesso, 1 se draw_thick_pixel falhar.
+ */
 int draw_line(int x0, int y0, int x1, int y1, uint32_t color);
 
 /**
- * 
- * @brief 
- * @param xpm
- * @param x
- * @param y
- * @return 
- * 
+ * @brief Desenha um XPM na posição dada. Carrega uma imagem XPM e desenha na posição (x,y).
+ *
+ * @param xpm Mapa XPM a desenhar.
+ * @param x Coordenada horizontal do canto superior esquerdo.
+ * @param y Coordenada vertical do canto superior esquerdo.
+ * @return 0 em sucesso, 1 se draw_pixel falhar.
  */
-
 int (draw_xpm)(xpm_map_t xpm, uint16_t x, uint16_t y);
 
 #endif
