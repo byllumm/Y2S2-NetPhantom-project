@@ -1,5 +1,5 @@
 /**
- * @file game_utils.h
+ * @file game.h
  * @brief Header file com funções que serão executadas durante o modo ativo do jogo.
  */
 #ifndef _GAME_H_
