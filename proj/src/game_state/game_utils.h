@@ -1,3 +1,7 @@
+/**
+ * @file game_utils.h
+ * @brief Header file com funções que auxiliam na execução do jogo em modo ativo.
+ */
 #ifndef _GAME_UTILS_H_
 #define _GAME_UTILS_H_
 
@@ -55,6 +59,7 @@
 #include "../xpm/symbols/hifen.xpm"
 #include "../xpm/symbols/arrow.xpm"
 
+/** @brief Sprites for digits 0-9 */
 extern Sprite *zero_sprite;
 extern Sprite *one_sprite;
 extern Sprite *two_sprite;
@@ -66,6 +71,7 @@ extern Sprite *seven_sprite;
 extern Sprite *eight_sprite;
 extern Sprite *nine_sprite;
 
+/** @brief Sprites for lowercase letters a-z */
 extern Sprite *a_sprite;
 extern Sprite *b_sprite;
 extern Sprite *c_sprite;
@@ -92,9 +98,14 @@ extern Sprite *w_sprite;
 extern Sprite *x_sprite;
 extern Sprite *y_sprite;
 extern Sprite *z_sprite;
+
+/** @brief Special symbol sprites */
 extern Sprite *space_sprite;
 extern Sprite *arrow_sprite;
+extern Sprite *colon_sprite;
+extern Sprite *hifen_sprite;
 
+/** @brief Sprites for uppercase letters */
 extern Sprite *a_uppercase_sprite;
 extern Sprite *c_uppercase_sprite;
 extern Sprite *e_uppercase_sprite;
@@ -104,94 +115,70 @@ extern Sprite *s_uppercase_sprite;
 extern Sprite *t_uppercase_sprite;
 extern Sprite *u_uppercase_sprite;
 extern Sprite *y_uppercase_sprite;
-extern Sprite *colon_sprite;
-extern Sprite *hifen_sprite;
 
 /**
- * 
- * @brief inicializa os sprites 0 ao 9
+ * @brief Inicializa os sprites 0 ao 9
  */
 void setup_numbers();
 
 /**
- * 
- * @brief destrói os sprites 0 a 9
+ * @brief Destrói os sprites 0 a 9
  */
-
 void teardown_numbers();
 
 /**
- * 
- * @brief devolve um pointer para o sprite indicado pelo digit
- * @param digit número ou símbolo que é usado para se saber que sprite é preciso
- * @return o pointer para o sprite em caso de sucesso e NULL caso o digit não faça parte das suas opções
- * 
+ * @brief Devolve um pointer para o sprite indicado pelo digit ou símbolo usado no display de tempo
+ * @param digit Número ou símbolo que é usado para se saber que sprite é preciso
+ * @return 0 pointer para o sprite em caso de sucesso e NULL caso o digit não faça parte das suas opções
  */
-
 Sprite *get_number_sprite(char digit);
 
 /**
- * 
- * @brief inicializa os sprites das letras maíusculas
+ * @brief Inicializa os sprites das letras maíusculas, dos dois pontos e do hífen
  */
-
 void setup_uppercase_letters();
 
 /**
- * 
- * @brief destrói os sprites das letras maíusculas
+ * @brief destrói os sprites das letras maíusculas, dos dois pontos e do hífen
  */
-
 void teardown_uppercase_letters();
 
 /**
- * 
- * @brief devolve um pointer para o sprite indicado pela letter
- * @param letter letra ou símbolo que é usada para saber que sprite é preciso
- * @return pointer para o sprite em caso de sucesso e NULL caso letter não faça parte das suas opções
+ * @brief Devolve um pointer para o sprite indicado pela letter ou espaço ou arrow
+ * @param letter Letra ou símbolo que é usada para saber que sprite é preciso
+ * @return Pointer para o sprite em caso de sucesso e NULL caso letter não faça parte das suas opções
  */
-
 Sprite *get_uppercase_letter_sprite(char letter);
 
 /**
- * 
- * @brief inicializa os sprites para as letras minúsculas, espaço e seta
+ * @brief Inicializa os sprites para as letras minúsculas, espaço e seta
  */
-
 void setup_letters();
 
 /**
- * 
- * @brief destrói os sprites das letras minúsculas, espaço e seta
+ * @brief Destrói os sprites das letras minúsculas, espaço e seta
  */
-
 void teardown_letters();
 
 /**
- * 
- * @brief devolve um pointer para os sprites das letras minúsculas, espaço e seta
- * @param letter letra ou símbolo usado para saber que sprite é preciso
- * @return pointer para o sprite em caso de sucesso e NULL caso não letter não faça parte das suas opções
+ * @brief Devolve um pointer para os sprites das letras minúsculas, espaço e seta
+ * @param letter Letra ou símbolo usado para saber que sprite é preciso
+ * @return Pointer para o sprite em caso de sucesso e NULL caso não letter não faça parte das suas opções
  */
-
 Sprite *get_letter_sprite(char letter);
 
 /**
- * 
- * @brief transforma scandcode do teclado para ASCII
- * @param scandcode é o que vem do teclado
- * @return o char em ASCII em caso de sucesso e 0 se o scandcode não fizer parte das suas opções
+ * @brief Transforma scandcode do teclado para ASCII
+ * @param scancode Código proveniente do teclado
+ * @return O char em ASCII em caso de sucesso e 0 se o scandcode não fizer parte das suas opções
  */
-
 char scancode_to_char(uint8_t scancode);
 
 /**
- * 
- * @brief devolve a cor do node conforme o seu estado
- * @param node pointer para o node que queremos saber a cor
- * @return cor em caso de sucesso e cinzento se node não apontar para um node firewall, router, database ou server
+ * @brief Devolve a cor do node conforme o seu estado
+ * @param node Pointer para o node que queremos saber a cor
+ * @return Cor em caso de sucesso e cinzento se node não apontar para nenhum dos tipos de nodes definidos em node.h
  */
-
 uint32_t get_node_color(Node *node);
 
 #endif
