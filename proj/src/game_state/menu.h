@@ -1,6 +1,7 @@
 #ifndef _MENU_H_
 #define _MENU_H_
 
+#include "../io_devices/rtc/rtc.h" 
 #include "../io_devices/videocard/graphics.h"
 #include "../io_devices/keyboard_mouse/mouse.h"
 #include "../view/sprite.h"
@@ -23,6 +24,8 @@ extern Sprite *first_button_normal_sprite;
 extern Sprite *second_button_normal_sprite;
 extern Sprite *first_button_active_sprite;
 extern Sprite *second_button_active_sprite;
+extern rtc_time_t end_time;
+extern bool end_time_set;
 
 void setup_menu();
 void teardown_menu();

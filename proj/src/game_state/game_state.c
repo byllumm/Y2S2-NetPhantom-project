@@ -1,4 +1,6 @@
 #include "game_state.h"
+#include "../io_devices/rtc/rtc.h"
+#include "menu.h"
 
 void update_timer() {
   timer_int_handler();
@@ -22,12 +24,16 @@ void update_timer() {
 
       if (security_level == MAX_SECURITY_LEVEL) {
         current_state = STATE_GAME_LOSE;
+        rtc_read(&end_time);
+        end_time_set = true;
         update_menu_layout();
         draw_menu();
       }
       
       if (remaining_time == 0) {
         current_state = STATE_GAME_LOSE;
+        rtc_read(&end_time);
+        end_time_set = true;
         update_menu_layout();
         draw_menu();
       }

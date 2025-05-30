@@ -29,6 +29,9 @@ static int second_btn_x, second_btn_y;
 static bool first_hovered = false;
 static bool second_hovered = false;
 
+rtc_time_t end_time;
+bool end_time_set = false;
+
 void setup_menu() {
   title_sprite = create_sprite((xpm_map_t) title_xpm);
   game_over_sprite = create_sprite((xpm_map_t) game_over_xpm);
@@ -138,11 +141,34 @@ void draw_menu() {
   int second_x = (mode_info.XResolution - second_btn_sprite->width) / 2;
   draw_sprite(second_btn_sprite, second_x, second_btn_y);
 
-  rtc_time_t now;
-  if (rtc_read(&now) == 0) {
-    int x = 300, y = 20, spacing = 2;
+  if ((current_state == STATE_GAME_WIN || current_state == STATE_GAME_LOSE) && end_time_set) {
+    rtc_time_t now = end_time;
+    int x, y = 500, spacing = 2;
+    const char *msg;
 
-    // Format: DD/MM/YY HH:MM:SS
+    if (current_state == STATE_GAME_WIN) {
+      x = 65;
+      msg = "hack successful at: ";
+    }
+    else {
+      x = 150;
+       msg = "caught at: ";
+    }
+
+    int msg_x = x, msg_y = y;
+
+    for (int i = 0; msg[i] != '\0'; i++) {
+      Sprite *letter_sprite = get_letter_sprite(msg[i]);
+      if (!letter_sprite)
+        letter_sprite = get_uppercase_letter_sprite(msg[i]);
+      if (letter_sprite) {
+        draw_sprite(letter_sprite, msg_x, msg_y);
+        msg_x += letter_sprite->width + 1;
+      }
+    }
+
+    int rtc_x = msg_x + 10;
+
     char digits[10] = {
       now.day / 10 + '0', now.day % 10 + '0',
       now.month / 10 + '0', now.month % 10 + '0',
@@ -151,64 +177,65 @@ void draw_menu() {
       now.minutes / 10 + '0', now.minutes % 10 + '0'};
 
     // Draw DD
-    draw_sprite(get_number_sprite(digits[0]), x, y);
-    x += get_number_sprite(digits[0])->width + spacing;
-    draw_sprite(get_number_sprite(digits[1]), x, y);
-    x += get_number_sprite(digits[1])->width + spacing;
+    draw_sprite(get_number_sprite(digits[0]), rtc_x, y);
+    rtc_x += get_number_sprite(digits[0])->width + spacing;
+    draw_sprite(get_number_sprite(digits[1]), rtc_x, y);
+    rtc_x += get_number_sprite(digits[1])->width + spacing;
 
+    // Draw '-'
     Sprite *dash = get_number_sprite('-');
     if (dash) {
-      draw_sprite(dash, x, y);
-      x += dash->width + spacing;
+      draw_sprite(dash, rtc_x, y);
+      rtc_x += dash->width + spacing;
     }
 
     // Draw MM
-    draw_sprite(get_number_sprite(digits[2]), x, y);
-    x += get_number_sprite(digits[2])->width + spacing;
-    draw_sprite(get_number_sprite(digits[3]), x, y);
-    x += get_number_sprite(digits[3])->width + spacing;
+    draw_sprite(get_number_sprite(digits[2]), rtc_x, y);
+    rtc_x += get_number_sprite(digits[2])->width + spacing;
+    draw_sprite(get_number_sprite(digits[3]), rtc_x, y);
+    rtc_x += get_number_sprite(digits[3])->width + spacing;
 
     // Draw '-'
     if (dash) {
-      draw_sprite(dash, x, y);
-      x += dash->width + spacing;
+      draw_sprite(dash, rtc_x, y);
+      rtc_x += dash->width + spacing;
     }
 
     // Draw YY
-    draw_sprite(get_number_sprite(digits[4]), x, y);
-    x += get_number_sprite(digits[4])->width + spacing;
-    draw_sprite(get_number_sprite(digits[5]), x, y);
-    x += get_number_sprite(digits[5])->width + spacing;
+    draw_sprite(get_number_sprite(digits[4]), rtc_x, y);
+    rtc_x += get_number_sprite(digits[4])->width + spacing;
+    draw_sprite(get_number_sprite(digits[5]), rtc_x, y);
+    rtc_x += get_number_sprite(digits[5])->width + spacing;
 
     // Space
-    x += 10;
-    draw_sprite(get_number_sprite(digits[6]), x, y);
-    x += get_number_sprite(digits[6])->width + spacing;
-    draw_sprite(get_number_sprite(digits[7]), x, y);
-    x += get_number_sprite(digits[7])->width + spacing;
+    rtc_x += 10;
+    draw_sprite(get_number_sprite(digits[6]), rtc_x, y);
+    rtc_x += get_number_sprite(digits[6])->width + spacing;
+    draw_sprite(get_number_sprite(digits[7]), rtc_x, y);
+    rtc_x += get_number_sprite(digits[7])->width + spacing;
 
     // Draw ':'
     Sprite *colon = get_number_sprite(':');
     if (colon) {
-      draw_sprite(colon, x, y);
-      x += colon->width + spacing;
+      draw_sprite(colon, rtc_x, y);
+      rtc_x += colon->width + spacing;
     }
 
     // Draw MM
-    draw_sprite(get_number_sprite(digits[8]), x, y);
-    x += get_number_sprite(digits[8])->width + spacing;
-    draw_sprite(get_number_sprite(now.minutes % 10 + '0'), x, y);
-    x += get_number_sprite(now.minutes % 10 + '0')->width + spacing;
+    draw_sprite(get_number_sprite(digits[8]), rtc_x, y);
+    rtc_x += get_number_sprite(digits[8])->width + spacing;
+    draw_sprite(get_number_sprite(now.minutes % 10 + '0'), rtc_x, y);
+    rtc_x += get_number_sprite(now.minutes % 10 + '0')->width + spacing;
 
     // Draw ':'
     if (colon) {
-      draw_sprite(colon, x, y);
-      x += colon->width + spacing;
+      draw_sprite(colon, rtc_x, y);
+      rtc_x += colon->width + spacing;
     }
 
     // Draw SS
-    draw_sprite(get_number_sprite(now.seconds / 10 + '0'), x, y);
-    x += get_number_sprite(now.seconds / 10 + '0')->width + spacing;
-    draw_sprite(get_number_sprite(now.seconds % 10 + '0'), x, y);
+    draw_sprite(get_number_sprite(now.seconds / 10 + '0'), rtc_x, y);
+    rtc_x += get_number_sprite(now.seconds / 10 + '0')->width + spacing;
+    draw_sprite(get_number_sprite(now.seconds % 10 + '0'), rtc_x, y);
   }
 }

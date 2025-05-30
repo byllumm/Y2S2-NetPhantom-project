@@ -270,6 +270,8 @@ void handle_command(const char *command) {
   }
   if (all_nodes_hacked()) {
     current_state = STATE_GAME_WIN;
+    rtc_read(&end_time);
+    end_time_set = true;
   }
 }
 
