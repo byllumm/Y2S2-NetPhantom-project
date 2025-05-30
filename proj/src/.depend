@@ -172,6 +172,7 @@ game.d game.ln game.o: /home/lcom/labs/proj/src/game_state/game.c \
   /home/lcom/labs/proj/src/game_state/../xpm/symbols/space.xpm \
   /home/lcom/labs/proj/src/game_state/../xpm/symbols/colon.xpm \
   /home/lcom/labs/proj/src/game_state/../xpm/symbols/hifen.xpm \
+  /home/lcom/labs/proj/src/game_state/../xpm/symbols/arrow.xpm \
   /home/lcom/labs/proj/src/game_state/security.h
 game_state.d game_state.ln game_state.o: /home/lcom/labs/proj/src/game_state/game_state.c \
   /home/lcom/labs/proj/src/game_state/game_state.h \
@@ -298,6 +299,7 @@ game_state.d game_state.ln game_state.o: /home/lcom/labs/proj/src/game_state/gam
   /home/lcom/labs/proj/src/game_state/../xpm/symbols/space.xpm \
   /home/lcom/labs/proj/src/game_state/../xpm/symbols/colon.xpm \
   /home/lcom/labs/proj/src/game_state/../xpm/symbols/hifen.xpm \
+  /home/lcom/labs/proj/src/game_state/../xpm/symbols/arrow.xpm \
   /home/lcom/labs/proj/src/game_state/security.h
 game_utils.d game_utils.ln game_utils.o: /home/lcom/labs/proj/src/game_state/game_utils.c \
   /home/lcom/labs/proj/src/game_state/game_utils.h \
@@ -400,7 +402,8 @@ game_utils.d game_utils.ln game_utils.o: /home/lcom/labs/proj/src/game_state/gam
   /home/lcom/labs/proj/src/game_state/../xpm/letters/uppercase/y_uppercase.xpm \
   /home/lcom/labs/proj/src/game_state/../xpm/symbols/space.xpm \
   /home/lcom/labs/proj/src/game_state/../xpm/symbols/colon.xpm \
-  /home/lcom/labs/proj/src/game_state/../xpm/symbols/hifen.xpm
+  /home/lcom/labs/proj/src/game_state/../xpm/symbols/hifen.xpm \
+  /home/lcom/labs/proj/src/game_state/../xpm/symbols/arrow.xpm
 graphics.d graphics.ln graphics.o: /home/lcom/labs/proj/src/io_devices/videocard/graphics.c \
   /home/lcom/labs/proj/src/io_devices/videocard/graphics.h \
   /usr/include/lcom/lcf.h /usr/include/stdbool.h /usr/include/stdio.h \
@@ -614,7 +617,8 @@ main.d main.ln main.o: main.c game_state/game_state.h \
   game_state/../xpm/letters/uppercase/y_uppercase.xpm \
   game_state/../xpm/symbols/space.xpm \
   game_state/../xpm/symbols/colon.xpm \
-  game_state/../xpm/symbols/hifen.xpm game_state/security.h
+  game_state/../xpm/symbols/hifen.xpm \
+  game_state/../xpm/symbols/arrow.xpm game_state/security.h
 menu.d menu.ln menu.o: /home/lcom/labs/proj/src/game_state/menu.c \
   /home/lcom/labs/proj/src/game_state/menu.h \
   /home/lcom/labs/proj/src/game_state/../io_devices/videocard/graphics.h \
@@ -727,6 +731,7 @@ menu.d menu.ln menu.o: /home/lcom/labs/proj/src/game_state/menu.c \
   /home/lcom/labs/proj/src/game_state/../xpm/symbols/space.xpm \
   /home/lcom/labs/proj/src/game_state/../xpm/symbols/colon.xpm \
   /home/lcom/labs/proj/src/game_state/../xpm/symbols/hifen.xpm \
+  /home/lcom/labs/proj/src/game_state/../xpm/symbols/arrow.xpm \
   /home/lcom/labs/proj/src/game_state/security.h \
   /home/lcom/labs/proj/src/game_state/../view/../xpm/mouse.xpm \
   /home/lcom/labs/proj/src/game_state/../xpm/title.xpm \
@@ -739,7 +744,8 @@ menu.d menu.ln menu.o: /home/lcom/labs/proj/src/game_state/menu.c \
   /home/lcom/labs/proj/src/game_state/../xpm/buttons/retry_button_normal.xpm \
   /home/lcom/labs/proj/src/game_state/../xpm/buttons/retry_button_active.xpm \
   /home/lcom/labs/proj/src/game_state/../xpm/buttons/back_to_menu_button_normal.xpm \
-  /home/lcom/labs/proj/src/game_state/../xpm/buttons/back_to_menu_button_active.xpm
+  /home/lcom/labs/proj/src/game_state/../xpm/buttons/back_to_menu_button_active.xpm \
+  /home/lcom/labs/proj/src/game_state/../io_devices/rtc/rtc.h
 mouse.d mouse.ln mouse.o: /home/lcom/labs/proj/src/io_devices/keyboard_mouse/mouse.c \
   /home/lcom/labs/proj/src/io_devices/keyboard_mouse/mouse.h \
   /usr/include/lcom/lcf.h /usr/include/stdbool.h /usr/include/stdio.h \
@@ -793,6 +799,57 @@ mouse.d mouse.ln mouse.o: /home/lcom/labs/proj/src/io_devices/keyboard_mouse/mou
   /home/lcom/labs/proj/src/io_devices/keyboard_mouse/KBC.h \
   /home/lcom/labs/proj/src/io_devices/keyboard_mouse/../videocard/graphics.h \
   /home/lcom/labs/proj/src/io_devices/keyboard_mouse/../videocard/VBE.h
+rtc.d rtc.ln rtc.o: /home/lcom/labs/proj/src/io_devices/rtc/rtc.c \
+  /home/lcom/labs/proj/src/io_devices/rtc/rtc.h \
+  /usr/include/minix/sysutil.h /usr/include/minix/ipc.h \
+  /usr/include/minix/ipcconst.h /usr/include/machine/ipcconst.h \
+  /usr/include/minix/type.h /usr/include/sys/types.h \
+  /usr/include/sys/featuretest.h /usr/include/machine/types.h \
+  /usr/include/sys/cdefs.h /usr/include/machine/cdefs.h \
+  /usr/include/sys/cdefs_elf.h /usr/include/machine/int_types.h \
+  /usr/include/sys/common_int_types.h /usr/include/machine/ansi.h \
+  /usr/include/sys/ansi.h /usr/include/machine/endian.h \
+  /usr/include/sys/endian.h /usr/include/machine/endian_machdep.h \
+  /usr/include/machine/bswap.h /usr/include/machine/byte_swap.h \
+  /usr/include/sys/bswap.h /usr/include/sys/stdint.h \
+  /usr/include/machine/int_mwgwtypes.h \
+  /usr/include/sys/common_int_mwgwtypes.h \
+  /usr/include/machine/int_limits.h /usr/include/sys/common_int_limits.h \
+  /usr/include/machine/int_const.h /usr/include/sys/common_int_const.h \
+  /usr/include/machine/wchar_limits.h /usr/include/sys/fd_set.h \
+  /usr/include/machine/multiboot.h /usr/include/minix/sys_config.h \
+  /usr/include/sys/sigtypes.h /usr/include/stddef.h \
+  /usr/include/sys/null.h /usr/include/minix/config.h \
+  /usr/include/machine/interrupt.h /usr/include/minix/const.h \
+  /usr/include/machine/archconst.h /usr/include/sys/signal.h \
+  /usr/include/sys/siginfo.h /usr/include/machine/signal.h \
+  /usr/include/machine/fpu.h /usr/include/machine/trap.h \
+  /usr/include/x86/trap.h /usr/include/sys/ucontext.h \
+  /usr/include/machine/mcontext.h \
+  /home/lcom/labs/proj/src/io_devices/rtc/constants.h \
+  /usr/include/lcom/lcf.h /usr/include/stdbool.h /usr/include/stdio.h \
+  /usr/include/stdlib.h /usr/include/time.h /usr/include/sys/time.h \
+  /usr/include/sys/timespec.h /usr/include/sys/select.h \
+  /usr/include/unistd.h /usr/include/sys/unistd.h \
+  /usr/include/machine/int86.h /usr/include/minix/driver.h \
+  /usr/include/minix/com.h /usr/include/minix/callnr.h \
+  /usr/include/minix/syslib.h /usr/include/minix/u64.h \
+  /usr/include/minix/devio.h /usr/include/minix/safecopies.h \
+  /usr/include/minix/vm.h /usr/include/minix/endpoint.h \
+  /usr/include/limits.h /usr/include/machine/limits.h \
+  /usr/include/sys/syslimits.h /usr/include/minix/sef.h \
+  /usr/include/string.h /usr/include/strings.h /usr/include/errno.h \
+  /usr/include/sys/errno.h /usr/include/sys/param.h \
+  /usr/include/sys/inttypes.h /usr/include/machine/int_fmtio.h \
+  /usr/include/sys/common_int_fmtio.h /usr/include/machine/param.h \
+  /usr/include/minix/partition.h /usr/include/sys/mman.h \
+  /usr/include/lcom/liblm.h /usr/include/lcom/lab2.h \
+  /usr/include/lcom/timer.h /usr/include/lcom/utils.h \
+  /usr/include/lcom/lab3.h /usr/include/lcom/lab4.h \
+  /usr/include/lcom/lab5.h /usr/include/lcom/pixmap.h \
+  /usr/include/lcom/xpm.h /usr/include/lcom/vbe.h \
+  /usr/include/lcom/video_gr.h /usr/include/lcom/proj.h \
+  /usr/include/lcom/types.h
 sprite.d sprite.ln sprite.o: /home/lcom/labs/proj/src/view/sprite.c \
   /home/lcom/labs/proj/src/view/sprite.h \
   /home/lcom/labs/proj/src/view/../io_devices/videocard/graphics.h \
@@ -1066,5 +1123,6 @@ view.d view.ln view.o: /home/lcom/labs/proj/src/view/view.c \
   /home/lcom/labs/proj/src/view/../game_state/../xpm/symbols/space.xpm \
   /home/lcom/labs/proj/src/view/../game_state/../xpm/symbols/colon.xpm \
   /home/lcom/labs/proj/src/view/../game_state/../xpm/symbols/hifen.xpm \
+  /home/lcom/labs/proj/src/view/../game_state/../xpm/symbols/arrow.xpm \
   /home/lcom/labs/proj/src/view/../game_state/security.h \
   /home/lcom/labs/proj/src/view/../xpm/mouse.xpm

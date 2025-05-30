@@ -79,7 +79,7 @@ void teardown_numbers() {
 }
 
 Sprite *get_number_sprite(char digit) {
-  switch(digit) {
+  switch (digit) {
     case '0': return zero_sprite;
     case '1': return one_sprite;
     case '2': return two_sprite;
@@ -90,7 +90,9 @@ Sprite *get_number_sprite(char digit) {
     case '7': return seven_sprite;
     case '8': return eight_sprite;
     case '9': return nine_sprite;
-    default:  return NULL;
+    case ':': return colon_sprite;
+    case '-': return hifen_sprite;
+    default: return NULL;
   }
 }
 
@@ -123,7 +125,7 @@ void teardown_uppercase_letters() {
 }
 
 Sprite *get_uppercase_letter_sprite(char letter) {
-  switch(letter) {
+  switch (letter) {
     case 'A': return a_uppercase_sprite;
     case 'C': return c_uppercase_sprite;
     case 'E': return e_uppercase_sprite;
@@ -135,7 +137,7 @@ Sprite *get_uppercase_letter_sprite(char letter) {
     case 'Y': return y_uppercase_sprite;
     case ':': return colon_sprite;
     case '-': return hifen_sprite;
-    default:  return NULL;
+    default: return NULL;
   }
 }
 
@@ -202,7 +204,7 @@ void teardown_letters() {
 }
 
 Sprite *get_letter_sprite(char letter) {
-  switch(letter) {
+  switch (letter) {
 
     case 'a': return a_sprite;
     case 'b': return b_sprite;
@@ -240,13 +242,13 @@ Sprite *get_letter_sprite(char letter) {
 
     case ' ': return space_sprite;
     case '>': return arrow_sprite;
-    
-    default:  return NULL;
+
+    default: return NULL;
   }
 }
 
 char scancode_to_char(uint8_t scancode) {
-  switch(scancode) {
+  switch (scancode) {
 
     case 0x10: return 'q';
     case 0x11: return 'w';
@@ -281,19 +283,20 @@ char scancode_to_char(uint8_t scancode) {
     case 0x31: return 'n';
     case 0x32: return 'm';
     case 0x39: return ' ';
-    
-    default:  return 0;
+
+    default: return 0;
   }
 }
 
-uint32_t get_node_color(Node* node) {
-  if(node->state == NODE_HACKED) return GREEN;
+uint32_t get_node_color(Node *node) {
+  if (node->state == NODE_HACKED)
+    return GREEN;
 
-  switch(node->type) {
+  switch (node->type) {
     case NODE_FIREWALL: return RED;
-    case NODE_ROUTER:   return CYAN;
+    case NODE_ROUTER: return CYAN;
     case NODE_DATABASE: return BLUE;
-    case NODE_SERVER:   return PURPLE;
-    default:            return GREY;
+    case NODE_SERVER: return PURPLE;
+    default: return GREY;
   }
 }
