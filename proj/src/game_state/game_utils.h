@@ -53,6 +53,7 @@
 #include "../xpm/symbols/space.xpm"
 #include "../xpm/symbols/colon.xpm"
 #include "../xpm/symbols/hifen.xpm"
+#include "../xpm/symbols/arrow.xpm"
 
 extern Sprite *zero_sprite;
 extern Sprite *one_sprite;
@@ -92,6 +93,7 @@ extern Sprite *x_sprite;
 extern Sprite *y_sprite;
 extern Sprite *z_sprite;
 extern Sprite *space_sprite;
+extern Sprite *arrow_sprite;
 
 extern Sprite *a_uppercase_sprite;
 extern Sprite *c_uppercase_sprite;

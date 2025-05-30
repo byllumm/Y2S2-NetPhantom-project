@@ -38,6 +38,7 @@ Sprite *x_sprite = NULL;
 Sprite *y_sprite = NULL;
 Sprite *z_sprite = NULL;
 Sprite *space_sprite = NULL;
+Sprite *arrow_sprite = NULL;
 
 Sprite *a_uppercase_sprite = NULL;
 Sprite *c_uppercase_sprite = NULL;
@@ -166,6 +167,7 @@ void setup_letters() {
   y_sprite = create_sprite((xpm_map_t) y_xpm);
   z_sprite = create_sprite((xpm_map_t) z_xpm);
   space_sprite = create_sprite((xpm_map_t) space_xpm);
+  arrow_sprite = create_sprite((xpm_map_t) arrow_xpm);
 }
 
 void teardown_letters() {
@@ -196,6 +198,7 @@ void teardown_letters() {
   destroy_sprite(y_sprite);
   destroy_sprite(z_sprite);
   destroy_sprite(space_sprite);
+  destroy_sprite(arrow_sprite);
 }
 
 Sprite *get_letter_sprite(char letter) {
@@ -236,6 +239,7 @@ Sprite *get_letter_sprite(char letter) {
     case 'z': return z_sprite;
 
     case ' ': return space_sprite;
+    case '>': return arrow_sprite;
     
     default:  return NULL;
   }

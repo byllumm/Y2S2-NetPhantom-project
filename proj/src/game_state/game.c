@@ -1,11 +1,5 @@
 #include "game.h"
 
-typedef enum {
-  FEEDBACK_NONE,
-  FEEDBACK_CORRECT,
-  FEEDBACK_INCORRECT
-} FeedbackStatus;
-
 FeedbackStatus feedback_status = FEEDBACK_NONE;
 
 Node *current_node = NULL;
@@ -14,13 +8,13 @@ uint16_t command_len = 0;
 
 Node network_nodes[NODE_COUNT] =
   {
-    {100, 200, 30, NODE_FIREWALL, NODE_DEFAULT},
-    {300, 100, 30, NODE_ROUTER, NODE_DEFAULT},
-    {300, 200, 30, NODE_SERVER, NODE_DEFAULT},
-    {200, 300, 30, NODE_ROUTER, NODE_DEFAULT},
-    {450, 100, 30, NODE_FIREWALL, NODE_DEFAULT},
-    {400, 300, 30, NODE_DATABASE, NODE_DEFAULT},
-    {600, 175, 30, NODE_SERVER, NODE_DEFAULT}};
+    {100, 225, 30, NODE_FIREWALL, NODE_DEFAULT},
+    {300, 125, 30, NODE_ROUTER, NODE_DEFAULT},
+    {300, 225, 30, NODE_SERVER, NODE_DEFAULT},
+    {200, 325, 30, NODE_ROUTER, NODE_DEFAULT},
+    {450, 125, 30, NODE_FIREWALL, NODE_DEFAULT},
+    {400, 325, 30, NODE_DATABASE, NODE_DEFAULT},
+    {600, 200, 30, NODE_SERVER, NODE_DEFAULT}};
 
 void draw_feedback_ball() {
   uint32_t color;
@@ -29,7 +23,7 @@ void draw_feedback_ball() {
     case FEEDBACK_INCORRECT: color = RED; break;
     default: color = GREY; break;
   }
-  draw_circle(770, 60, 15, color);
+  draw_circle(750, 75, 15, color);
 }
 
 void draw_node(Node *node) {
@@ -94,6 +88,19 @@ void draw_security_label() {
       start_x += letter_sprite->width + 1;
     }
   }
+
+  char *security_hint = "> reroute traffic to fool security";
+  int hint_x = 25;
+  int hint_y = 55;
+
+  for(int i = 0; security_hint[i] != '\0'; i++) {
+    Sprite *letter_sprite = get_letter_sprite(security_hint[i]);
+
+    if(letter_sprite != NULL) {
+      draw_sprite(letter_sprite, hint_x, hint_y);
+      hint_x += letter_sprite->width + 1;
+    }
+  }
 }
 
 void draw_security_bar(int level) {
@@ -125,10 +132,10 @@ void draw_security_bar(int level) {
 
 const char *get_expected_command(NodeType type) {
   switch (type) {
-    case NODE_FIREWALL: return "hack firewall";
-    case NODE_ROUTER: return "bypass router";
-    case NODE_DATABASE: return "decrypt database";
-    case NODE_SERVER: return "crash server";
+    case NODE_FIREWALL: return "> hack firewall";
+    case NODE_ROUTER: return "> bypass router";
+    case NODE_DATABASE: return "> decrypt database";
+    case NODE_SERVER: return "> crash server";
     default: return "";
   }
 }

@@ -12,6 +12,12 @@
 #include "node.h"
 #include "security.h"
 
+typedef enum {
+  FEEDBACK_NONE,
+  FEEDBACK_CORRECT,
+  FEEDBACK_INCORRECT
+} FeedbackStatus;
+
 extern Node *current_node;
 extern Node network_nodes[NODE_COUNT];
 extern char command_buffer[46];
