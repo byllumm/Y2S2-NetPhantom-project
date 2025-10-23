@@ -1,7 +1,5 @@
 # LCOM Project
 
-LCOM Project for group GRUPO_2LEIC&lt;m&gt;&lt;n&gt;_&lt;p&gt;.
-
 Group members:
 
 1. Guilherme Santos (up202304836@up.pt)
